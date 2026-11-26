@@ -121,11 +121,6 @@
 }
 
 /* Tooltip bodies */
-.tipTitle {
-  display: block;
-  margin-bottom: 0.375rem;
-}
-
 .tipList {
   display: flex;
   flex-direction: column;
@@ -141,52 +136,6 @@
   font-weight: 600;
 }
 
-/* Macro chips under the Click URL */
-.macros {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.375rem;
-}
-
-.macrosLabel {
-  margin-right: 0.25rem;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--color-text-muted);
-}
-
-.macro {
-  height: 28px;
-  padding: 0 0.625rem;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-pill);
-  background: var(--color-bg-subtle);
-  color: var(--color-text);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    border-color var(--dur-fast) var(--ease),
-    background-color var(--dur-fast) var(--ease);
-}
-
-.macro:hover:not(:disabled) {
-  border-color: rgba(10, 10, 10, 0.28);
-  background: var(--color-bg);
-}
-
-.macro:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 2px;
-}
-
-.macro:disabled {
-  color: var(--color-text-faint);
-  cursor: not-allowed;
-}
-
 @container form-main (max-width: 499px) {
   .row2 {
     grid-template-columns: minmax(0, 1fr);
@@ -194,8 +143,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .info,
-  .macro {
+  .info {
     transition: none;
   }
 }

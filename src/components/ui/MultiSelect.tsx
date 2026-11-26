@@ -17,6 +17,8 @@ export interface MultiSelectOption<T extends string | number> {
   label: string
   /** Muted text on the right of the option (e.g. format, GMT offset). */
   hint?: string
+  /** Small colour dot before the label (any CSS colour, e.g. a format colour). */
+  dot?: string
   disabled?: boolean
 }
 
@@ -217,9 +219,11 @@ export function MultiSelect<T extends string | number>({
     >
       <div className={styles.values}>
         {visibleChips.map((v) => {
-          const label = byValue.get(v)?.label ?? String(v)
+          const opt = byValue.get(v)
+          const label = opt?.label ?? String(v)
           return (
             <span key={String(v)} className={styles.chip}>
+              {opt?.dot && <span className={styles.dot} style={{ background: opt.dot }} aria-hidden="true" />}
               <span className={styles.chipLabel}>{label}</span>
               <button
                 type="button"
@@ -335,6 +339,7 @@ export function MultiSelect<T extends string | number>({
                   <span className={cx(styles.mark, single && styles.markSingle)} aria-hidden="true">
                     <Check strokeWidth={3} />
                   </span>
+                  {o.dot && <span className={styles.dot} style={{ background: o.dot }} aria-hidden="true" />}
                   <span className={styles.optionLabel}>{o.label}</span>
                   {o.hint && <span className={styles.hint}>{o.hint}</span>}
                 </li>

@@ -701,7 +701,24 @@
       "clickunderStep2": "A new tab opens behind it with"
     }
   },
-  "generalSettings": {},
+  "generalSettings": {
+    "title": "Change Click URL in bulk",
+    "lead": "Change the Click URL for many ad blocks at once",
+    "cardTitle": "Bulk Click URL change",
+    "cardDescription": "Pick campaigns to narrow the list, choose the ad blocks and set the new Click URL.",
+    "campaigns": "Campaigns",
+    "campaignsPlaceholder": "All campaigns",
+    "campaignsHint": "Optional. Leave empty to choose from all ad blocks.",
+    "adBlocks": "Ad blocks",
+    "adBlocksPlaceholder": "Select ad blocks",
+    "adBlocksHint": "Archived ad blocks are not shown.",
+    "summary": "{count, plural, one {# ad block will be updated} other {# ad blocks will be updated}}",
+    "summaryNone": "No ad blocks selected",
+    "save": "Save",
+    "toast": {
+      "urlUpdated": "Click URL updated for {count, plural, one {# ad block} other {# ad blocks}}"
+    }
+  },
   "statistics": {},
   "messages": {},
   "balance": {},

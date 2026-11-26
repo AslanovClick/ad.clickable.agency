@@ -701,7 +701,24 @@
       "clickunderStep2": "Позаду відкривається нова вкладка з"
     }
   },
-  "generalSettings": {},
+  "generalSettings": {
+    "title": "Масова зміна Click URL",
+    "lead": "Змініть Click URL одразу для багатьох рекламних блоків",
+    "cardTitle": "Масова зміна Click URL",
+    "cardDescription": "Оберіть кампанії, щоб звузити список, позначте рекламні блоки та вкажіть новий Click URL.",
+    "campaigns": "Кампанії",
+    "campaignsPlaceholder": "Усі кампанії",
+    "campaignsHint": "Необов’язково. Якщо нічого не вибрано, доступні всі рекламні блоки.",
+    "adBlocks": "Рекламні блоки",
+    "adBlocksPlaceholder": "Оберіть рекламні блоки",
+    "adBlocksHint": "Архівні рекламні блоки не показуються.",
+    "summary": "{count, plural, one {Буде оновлено # рекламний блок} few {Буде оновлено # рекламні блоки} many {Буде оновлено # рекламних блоків} other {Буде оновлено # рекламного блоку}}",
+    "summaryNone": "Рекламні блоки не вибрано",
+    "save": "Зберегти",
+    "toast": {
+      "urlUpdated": "Click URL оновлено: {count, plural, one {# рекламний блок} few {# рекламні блоки} many {# рекламних блоків} other {# рекламного блоку}}"
+    }
+  },
   "statistics": {},
   "messages": {},
   "balance": {},
