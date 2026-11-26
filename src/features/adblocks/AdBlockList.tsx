@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { parseISO } from 'date-fns'
 import { LoaderCircle, Plus } from 'lucide-react'
@@ -25,6 +25,8 @@ import { presetRange, toIsoDate } from '@/lib/period'
 import { AdBlockFilters, EMPTY_FILTERS, matchesFilters, type AdBlockFilterValue } from './AdBlockFilters'
 import { AdBlockRowActions } from './AdBlockRowActions'
 import { AdBlockThumb } from './AdBlockThumb'
+import { useRowFlash } from '../shared/useRowFlash'
+import shared from '../shared/listTable.module.css'
 import styles from './AdBlockList.module.css'
 
 interface Row {
@@ -33,8 +35,6 @@ interface Row {
   campaign: Campaign | undefined
   spent: number
 }
-
-const FLASH_MS = 2600
 
 export function AdBlockList({ format }: { format: FormatKey }) {
   const t = useTranslations('adblocks')
@@ -46,15 +46,7 @@ export function AdBlockList({ format }: { format: FormatKey }) {
   const facts = useFacts()
   const today = useMemo(() => getToday(), [])
   const [filters, setFilters] = useState<AdBlockFilterValue>(EMPTY_FILTERS)
-  const [flashId, setFlashId] = useState<number | null>(null)
-  const flashTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  useEffect(() => () => clearTimeout(flashTimer.current), [])
-
-  const onCopied = useCallback((id: number) => {
-    setFlashId(id)
-    clearTimeout(flashTimer.current)
-    flashTimer.current = setTimeout(() => setFlashId(null), FLASH_MS)
-  }, [])
+  const { flash: onCopied, rowClassName } = useRowFlash()
 
   const blocks = useMemo(() => allBlocks.filter((b) => b.format === format), [allBlocks, format])
   const campaignById = useMemo(() => new Map(campaigns.map((c) => [c.id, c])), [campaigns])
@@ -98,12 +90,12 @@ export function AdBlockList({ format }: { format: FormatKey }) {
       sortable: true,
       sortValue: (r) => r.block.id,
       width: 80,
-      render: (r) => <span className={styles.id}>{r.block.id}</span>,
+      render: (r) => <span className={shared.id}>{r.block.id}</span>,
     },
     {
       key: 'createdAt',
       header: t('columns.createdAt'),
-      render: (r) => <span className={styles.date}>{fmtDate(r.block.createdAt, locale)}</span>,
+      render: (r) => <span className={shared.date}>{fmtDate(r.block.createdAt, locale)}</span>,
     },
     {
       key: 'title',
@@ -114,7 +106,7 @@ export function AdBlockList({ format }: { format: FormatKey }) {
         <div className={styles.titleRow}>
           <AdBlockThumb adBlock={r.block} labels={thumbLabels} />
           {adBlockActions(r.block.status).includes('edit') ? (
-            <Link href={`/advertiser/${format}/edit/?id=${r.block.id}`} className={styles.titleLink}>
+            <Link href={`/advertiser/${format}/edit/?id=${r.block.id}`} className={shared.titleLink}>
               {r.block.title}
             </Link>
           ) : (
@@ -134,10 +126,10 @@ export function AdBlockList({ format }: { format: FormatKey }) {
             <Link href={`/advertiser/campaign/edit/?id=${r.campaign.id}`} className={styles.campaignLink}>
               {r.campaign.title}
             </Link>
-            {r.campaign.status === 'DISABLE' && <span className={styles.sub}>{t('campaignDisabled')}</span>}
+            {r.campaign.status === 'DISABLE' && <span className={shared.sub}>{t('campaignDisabled')}</span>}
           </div>
         ) : (
-          <span className={styles.sub}>{t('campaignMissing')}</span>
+          <span className={shared.sub}>{t('campaignMissing')}</span>
         ),
     },
     {
@@ -150,7 +142,7 @@ export function AdBlockList({ format }: { format: FormatKey }) {
         if (status === 'REJECT' && rejectReason) {
           return (
             <Tooltip content={rejectReason}>
-              <span className={styles.reason} tabIndex={0}>
+              <span className={shared.reason} tabIndex={0}>
                 <StatusBadge status={status} />
               </span>
             </Tooltip>
@@ -208,7 +200,7 @@ export function AdBlockList({ format }: { format: FormatKey }) {
         title={t('title')}
         actions={
           <Link href={addHref} className={buttonClassName({ variant: 'dark' })}>
-            <Plus className={styles.btnIcon} aria-hidden="true" />
+            <Plus className={shared.btnIcon} aria-hidden="true" />
             {t(`add.${format}`)}
           </Link>
         }
@@ -220,7 +212,7 @@ export function AdBlockList({ format }: { format: FormatKey }) {
         rows={hydrated ? rows : []}
         loading={!hydrated}
         rowKey={(r) => r.block.id}
-        rowClassName={(r) => (r.block.id === flashId ? styles.flash : undefined)}
+        rowClassName={(r) => rowClassName(r.block.id)}
         defaultSort={{ key: 'id', dir: 'desc' }}
         empty={empty}
       />

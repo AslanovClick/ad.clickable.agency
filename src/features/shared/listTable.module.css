@@ -1,0 +1,63 @@
+/* Cell and row styles shared by the campaign and ad block lists. */
+.btnIcon {
+  width: 18px;
+  height: 18px;
+}
+
+.id {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.date {
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.titleLink {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.titleLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sub {
+  color: var(--color-text-faint);
+  font-size: 0.8125rem;
+}
+
+.reason {
+  display: inline-flex;
+  border-radius: var(--radius-pill);
+  cursor: help;
+}
+
+.reason:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.flash td {
+  animation: flash 2.4s var(--ease);
+}
+
+@keyframes flash {
+  0%,
+  45% {
+    background-color: rgba(16, 185, 129, 0.16);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash td {
+    animation: none;
+    background-color: rgba(16, 185, 129, 0.12);
+  }
+}

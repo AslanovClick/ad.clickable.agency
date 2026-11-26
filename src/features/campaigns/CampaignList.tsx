@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { parseISO } from 'date-fns'
 import { Plus } from 'lucide-react'
@@ -22,6 +22,8 @@ import { fmtDate, fmtMoney, fmtNumber } from '@/lib/format'
 import { presetRange, toIsoDate } from '@/lib/period'
 import { CampaignFilters, EMPTY_FILTERS, matchesFilters, type CampaignFilterValue } from './CampaignFilters'
 import { CampaignRowActions } from './CampaignRowActions'
+import { useRowFlash } from '../shared/useRowFlash'
+import shared from '../shared/listTable.module.css'
 import styles from './CampaignList.module.css'
 
 interface Row {
@@ -31,8 +33,6 @@ interface Row {
   spent: number
   clicks: number
 }
-
-const FLASH_MS = 2600
 
 export function CampaignList() {
   const t = useTranslations('campaigns')
@@ -44,15 +44,7 @@ export function CampaignList() {
   const facts = useFacts()
   const today = useMemo(() => getToday(), [])
   const [filters, setFilters] = useState<CampaignFilterValue>(EMPTY_FILTERS)
-  const [flashId, setFlashId] = useState<number | null>(null)
-  const flashTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  useEffect(() => () => clearTimeout(flashTimer.current), [])
-
-  const onCopied = useCallback((id: number) => {
-    setFlashId(id)
-    clearTimeout(flashTimer.current)
-    flashTimer.current = setTimeout(() => setFlashId(null), FLASH_MS)
-  }, [])
+  const { flash: onCopied, rowClassName } = useRowFlash()
 
   // Spent / clicks for the last 30 days, one aggregation for all campaigns.
   const last30 = useMemo(() => {
@@ -97,12 +89,12 @@ export function CampaignList() {
       sortable: true,
       sortValue: (r) => r.campaign.id,
       width: 80,
-      render: (r) => <span className={styles.id}>{r.campaign.id}</span>,
+      render: (r) => <span className={shared.id}>{r.campaign.id}</span>,
     },
     {
       key: 'createdAt',
       header: t('columns.createdAt'),
-      render: (r) => <span className={styles.date}>{fmtDate(r.campaign.createdAt, locale)}</span>,
+      render: (r) => <span className={shared.date}>{fmtDate(r.campaign.createdAt, locale)}</span>,
     },
     {
       key: 'title',
@@ -111,10 +103,10 @@ export function CampaignList() {
       sortValue: (r) => r.campaign.title,
       render: (r) => (
         <div className={styles.titleCell}>
-          <Link href={`/advertiser/campaign/edit/?id=${r.campaign.id}`} className={styles.titleLink}>
+          <Link href={`/advertiser/campaign/edit/?id=${r.campaign.id}`} className={shared.titleLink}>
             {r.campaign.title}
           </Link>
-          <span className={styles.sub}>{t('adBlocksCount', { count: r.blocks })}</span>
+          <span className={shared.sub}>{t('adBlocksCount', { count: r.blocks })}</span>
         </div>
       ),
     },
@@ -126,7 +118,7 @@ export function CampaignList() {
       render: (r) =>
         r.campaign.status === 'PAUSE' && r.campaign.pauseReason ? (
           <Tooltip content={t(`pauseReason.${r.campaign.pauseReason}`)}>
-            <span className={styles.reason} tabIndex={0}>
+            <span className={shared.reason} tabIndex={0}>
               <StatusBadge status={r.campaign.status} />
             </span>
           </Tooltip>
@@ -178,7 +170,7 @@ export function CampaignList() {
         title={t('title')}
         actions={
           <Link href="/advertiser/campaign/add/" className={buttonClassName({ variant: 'dark' })}>
-            <Plus className={styles.btnIcon} aria-hidden="true" />
+            <Plus className={shared.btnIcon} aria-hidden="true" />
             {t('add')}
           </Link>
         }
@@ -190,7 +182,7 @@ export function CampaignList() {
         rows={hydrated ? rows : []}
         loading={!hydrated}
         rowKey={(r) => r.campaign.id}
-        rowClassName={(r) => (r.campaign.id === flashId ? styles.flash : undefined)}
+        rowClassName={(r) => rowClassName(r.campaign.id)}
         defaultSort={{ key: 'id', dir: 'desc' }}
         empty={empty}
       />
