@@ -89,6 +89,17 @@ describe('createSeedState', () => {
     }
   })
 
+  test('message dates follow the account history', () => {
+    const s = createSeedState(today)
+    const byId = new Map(s.messages.map((m) => [m.id, m.createdAt]))
+    // the welcome message predates every campaign
+    for (const c of s.campaigns) expect(byId.get(1)! < c.createdAt).toBe(true)
+    // "Live Odds Sticker approved" comes after the block was created
+    expect(byId.get(6)! > s.adBlocks.find((b) => b.id === 17)!.createdAt).toBe(true)
+    // "paused until tomorrow" is from today
+    expect(format(new Date(byId.get(7)!), 'yyyy-MM-dd')).toBe(format(today, 'yyyy-MM-dd'))
+  })
+
   test('every adBlock references an existing campaign', () => {
     const s = createSeedState(today)
     for (const b of s.adBlocks) expect(s.campaigns.some((c) => c.id === b.campaignId)).toBe(true)

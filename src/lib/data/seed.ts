@@ -363,13 +363,13 @@ function buildMessages(today: Date): Message[] {
     read: boolean,
   ): Message => ({ id, createdAt: iso(today, daysAgo), title, text, read })
   return [
-    m(1, 95, 'Welcome to Clickable', 'Your advertiser account is ready. Create a campaign and add your first ad block.', true),
+    m(1, 121, 'Welcome to Clickable', 'Your advertiser account is ready. Create a campaign and add your first ad block.', true),
     m(2, 82, 'Ad block approved', 'Ad block "Euro Odds Sticker" has passed moderation and is now active.', true),
     m(3, 68, 'Ad block approved', 'Ad block "Crypto Bonus Sticker" has passed moderation and is now active.', true),
     m(4, 44, 'Low balance', 'Your balance has dropped below the alert threshold of $500. Top up your account to keep campaigns running.', true),
     m(5, 25, 'Ad block rejected', 'Ad block "Poker Tournament Video" was rejected: creative contains a guaranteed winnings claim.', true),
-    m(6, 14, 'Ad block approved', 'Ad block "Live Odds Sticker" has passed moderation and is now active.', true),
-    m(7, 6, 'Campaign limit reached', 'Campaign "Poker Rakeback — UA" has reached its daily limit and was paused until tomorrow.', false),
+    m(6, 11, 'Ad block approved', 'Ad block "Live Odds Sticker" has passed moderation and is now active.', true),
+    m(7, 0, 'Campaign limit reached', 'Campaign "Poker Rakeback — UA" has reached its daily limit and was paused until tomorrow.', false),
     m(8, 3, 'Ad block rejected', 'Ad block "Brand Logo — EU Alt" was rejected: logo video exceeds the allowed duration.', false),
     m(9, 1, 'New GEO available', 'New traffic sources are now available in Kazakhstan, Uzbekistan and Kyrgyzstan.', false),
   ]
