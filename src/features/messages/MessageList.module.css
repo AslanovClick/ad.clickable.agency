@@ -1,0 +1,109 @@
+.id {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.date {
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.cell {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 0.4375rem;
+  border-radius: 50%;
+}
+
+.unread .dot {
+  background: var(--color-accent);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.title {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.unread .title {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.preview {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.unread .preview {
+  color: var(--color-text);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.full {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.fullDate {
+  color: var(--color-text-faint);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fullText {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1rem;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* The message column takes the rest of the width and truncates; no horizontal scroll on phones. */
+.table table {
+  min-width: 0;
+  table-layout: fixed;
+}
+
+@media (max-width: 639px) {
+  .hideSm {
+    display: none;
+  }
+}
+
+.dateCol {
+  width: 140px;
+}
+
+@media (max-width: 639px) {
+  .dateCol {
+    width: 104px;
+  }
+}

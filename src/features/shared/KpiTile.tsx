@@ -17,11 +17,13 @@ export interface KpiTileProps {
   /** Small unit after the value (e.g. "%"). */
   unit?: ReactNode
   /** Raw values for the delta; `null` means "not available" (no delta). */
-  current: number | null
-  previous: number | null
+  current?: number | null
+  previous?: number | null
   /** Formatted previous value for "vs {value}". */
-  previousText: string
-  polarity: KpiPolarity
+  previousText?: string
+  polarity?: KpiPolarity
+  /** Replaces the delta line with a plain note (tiles without a period comparison, e.g. Balance). */
+  footnote?: ReactNode
   /** Dark tile (the headline figure). */
   primary?: boolean
   loading?: boolean
@@ -36,10 +38,11 @@ export function KpiTile({
   note,
   value,
   unit,
-  current,
-  previous,
-  previousText,
-  polarity,
+  current = null,
+  previous = null,
+  previousText = '',
+  polarity = 'neutral',
+  footnote,
   primary = false,
   loading = false,
   fit = false,
@@ -70,7 +73,9 @@ export function KpiTile({
             {unit != null && <span className={styles.unit}>{unit}</span>}
           </p>
           <p className={styles.compare}>
-            {d.hasPrev ? (
+            {footnote != null ? (
+              <span className={styles.prev}>{footnote}</span>
+            ) : d.hasPrev ? (
               <>
                 <span className={cx(styles.delta, styles[d.tone])} aria-label={deltaLabel}>
                   <Icon aria-hidden="true" />

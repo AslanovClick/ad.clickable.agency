@@ -890,9 +890,100 @@
       "reset": "Reset filters"
     }
   },
-  "messages": {},
-  "balance": {},
-  "profile": {},
+  "messages": {
+    "title": "Messages",
+    "description": "Notifications about moderation, limits and your balance",
+    "unreadCount": "{count} unread",
+    "allRead": "All caught up",
+    "markAllRead": "Mark all as read",
+    "list": "Messages",
+    "columns": {
+      "id": "#",
+      "createdAt": "Created at",
+      "message": "Message"
+    },
+    "unreadMark": "Unread",
+    "drawerEyebrow": "Message",
+    "empty": {
+      "title": "No messages yet",
+      "text": "Notifications about moderation, limits and your balance will appear here."
+    }
+  },
+  "balance": {
+    "title": "Balance",
+    "cards": {
+      "balanceNote": "Available to spend",
+      "paidNote": "Total top-ups",
+      "spentNote": "All time"
+    },
+    "chart": {
+      "title": "Balance over time",
+      "description": "Last {count} days, end of day",
+      "balance": "Balance",
+      "topUp": "Top-up",
+      "spent": "Spent",
+      "aria": "Line chart of the account balance for the last {count} days"
+    },
+    "history": {
+      "title": "Recharge history",
+      "columns": {
+        "createdAt": "Created at",
+        "type": "Payment type",
+        "amount": "Payin amount",
+        "balance": "Balance",
+        "status": "Status",
+        "action": "Action"
+      },
+      "status": {
+        "PENDING": "Pending",
+        "PAID": "Paid"
+      },
+      "simulate": "Simulate payment",
+      "simulateHint": "Demo only: marks this invoice as paid and credits the balance",
+      "demoBadge": "DEMO",
+      "simulated": "Payment of {amount} received. Your balance has been updated.",
+      "empty": {
+        "title": "No payments yet",
+        "text": "Request an invoice with the Recharge button and it will appear here."
+      }
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "account": {
+      "title": "Account",
+      "description": "Your sign-in details",
+      "email": "E-mail",
+      "note": "Demo account: the e-mail cannot be changed.",
+      "demoBadge": "demo"
+    },
+    "password": {
+      "title": "Password",
+      "description": "Use at least {min} characters",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm new password",
+      "save": "Change password",
+      "demoNote": "Demo: nothing is stored."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "Get warned before your campaigns run out of budget",
+      "enable": "Enable balance alert",
+      "enableHint": "Show a warning when the balance falls below the threshold",
+      "threshold": "Balance alert",
+      "thresholdHint": "Alert me when the balance is below this amount",
+      "save": "Save"
+    },
+    "preferences": {
+      "title": "Preferences",
+      "description": "Time zone and interface language",
+      "timeZone": "Time zone",
+      "timeZonePlaceholder": "Select a time zone",
+      "language": "Default language",
+      "save": "Save"
+    }
+  },
   "status": {
     "ACTIVE": "Active",
     "REVIEW": "On review",
@@ -910,7 +1001,9 @@
   "empty": {},
   "toast": {
     "welcome": "Welcome to Clickable! Your account is ready.",
-    "fullVersionOnly": "Available in the full version"
+    "fullVersionOnly": "Available in the full version",
+    "passwordChanged": "Password updated",
+    "profileSaved": "Settings saved"
   },
   "validation": {
     "required": "This field is required",
