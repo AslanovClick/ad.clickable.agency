@@ -108,7 +108,7 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "finance": "Account finances",
-    "balanceLow": "Balance is below your alert threshold of {amount}",
+    "balanceLow": "Balance is below your alert threshold: {amount}",
     "accountMenu": "Account menu",
     "resetDemo": "Reset demo data",
     "resetTitle": "Reset demo data?",
@@ -341,12 +341,12 @@
     "notFound": "Campaign not found",
     "notFoundText": "It may have been deleted. Go back to the campaign list.",
     "traffic": {
-      "title": "Choose advertise place type",
+      "title": "Choose ad placement type",
       "lead": "Pick the format of the new ad block in “{campaign}”.",
       "choose": "Choose",
       "formats": {
         "mobile-banner": "Sticker banners for phones and tablets. You pay per 1,000 shows (CPM).",
-        "clickunder": "Click-under traffic on all device types. You pay per click or per action (CPA)."
+        "clickunder": "Clickunder traffic on all device types. You pay per click or per action (CPA)."
       }
     }
   },
@@ -669,7 +669,7 @@
       "specifications": "Specifications",
       "fixedYes": "Fixed: yes",
       "description": "Description",
-      "descriptionText": "A banner fixed at the top or bottom of the browser window. Has a button closure"
+      "descriptionText": "A banner fixed at the top or bottom of the browser window. Has a close button."
     },
     "templateNames": {
       "bonus": "Bonus",
