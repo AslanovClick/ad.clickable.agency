@@ -31,7 +31,7 @@ export const SEED = RANDOM_SEED
  */
 export const FIRST_USER_ID = 1000
 
-const START_BALANCE = 4800
+const TARGET_BALANCE = 4800
 
 const NO_LIMITS: Limits = {
   dailyClicks: 0,
@@ -377,8 +377,8 @@ function buildMessages(today: Date): Message[] {
 
 // ---------- payments ----------
 
-const PAYMENT_DAYS_AGO = [104, 88, 72, 56, 41, 27, 13, 0]
-// Share of the total top-ups for payments 1-7; payment 8 takes the remainder (balance invariant).
+const PAYMENT_DAYS_AGO = [104, 88, 72, 56, 41, 27, 13, 6]
+// Share of the total top-ups for payments 1-7; payment 8 takes the remainder.
 const PAYMENT_SHARES = [0.2, 0.14, 0.12, 0.12, 0.11, 0.1, 0.08]
 
 export function createSeedState(today: Date): DemoState {
@@ -396,34 +396,29 @@ export function createSeedState(today: Date): DemoState {
   const adBlocks: AdBlock[] = BLOCK_SPECS.map((spec, i) => buildBlock(spec, i + 1, today))
   const messages = buildMessages(today)
 
-  // Spent is computed from the generated facts; payments are fitted to satisfy
-  // balance = paid - spent = 4800.
+  // Spent is computed from the generated facts. Every payment is a multiple of
+  // 500; the total is the multiple of 500 closest to spent + 4800, so
+  // balance = paid - spent lands within 250 of 4800 (exact to the cent).
   const facts = generateFacts({ campaigns, adBlocks }, today)
   const spentUpTo = (to: string) =>
     totals(aggregate(facts, { from: '2000-01-01', to, groupBy: [] })).costs
   const spent = spentUpTo('2100-01-01')
-  const target = round2(spent + START_BALANCE)
+  const paidTotal = Math.round((spent + TARGET_BALANCE) / 500) * 500
 
-  const amounts = PAYMENT_SHARES.map((share) => Math.max(500, Math.floor((target * share) / 500) * 500))
-  const lastAmount = round2(target - amounts.reduce((a, b) => a + b, 0))
-  amounts.push(lastAmount)
+  const amounts = PAYMENT_SHARES.map((share) => Math.max(500, Math.floor((paidTotal * share) / 500) * 500))
+  amounts.push(paidTotal - amounts.reduce((a, b) => a + b, 0))
 
   let paidSoFar = 0
   const payments: Payment[] = amounts.map((amount, i) => {
     const createdAt = subDays(today, PAYMENT_DAYS_AGO[i])
-    paidSoFar = round2(paidSoFar + amount)
-    const isLast = i === amounts.length - 1
-    const date = createdAt.toISOString()
-    const balanceAfter = isLast
-      ? START_BALANCE
-      : round2(paidSoFar - spentUpTo(format(createdAt, 'yyyy-MM-dd')))
+    paidSoFar += amount
     return {
       id: i + 1,
-      createdAt: date,
+      createdAt: createdAt.toISOString(),
       type: 'Wire (USD)',
       amount,
       status: 'PAID',
-      balanceAfter,
+      balanceAfter: round2(paidSoFar - spentUpTo(format(createdAt, 'yyyy-MM-dd'))),
     }
   })
 
@@ -439,7 +434,7 @@ export function createSeedState(today: Date): DemoState {
       timeZone: 'Europe/Kyiv',
       language: 'en',
     },
-    balance: START_BALANCE,
+    balance: round2(paidTotal - spent),
     nextId: FIRST_USER_ID,
   }
 }
