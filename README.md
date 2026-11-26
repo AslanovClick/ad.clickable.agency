@@ -12,7 +12,7 @@ URLs as the real cabinet, in English and Ukrainian, and runs on test data.
   visitors don't see it, and it never reaches a server.
 - **Languages:** `/en/...` (default) and `/uk/...`. The `EN / UK` switch in the top
   bar keeps the current page and query.
-- Any e-mail and password work on the login page.
+- The login form comes prefilled with demo credentials. Any valid e-mail address and any non-empty password will log you in.
 
 ## Requirements
 
