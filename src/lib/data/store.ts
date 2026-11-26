@@ -445,21 +445,40 @@ export function useDemoHydrated(): boolean {
 
 // ---------- selectors and ticker ----------
 
+// Original seed (as generated for a date), cached per seedDate: history must not change
+// when the user pauses, archives or edits a seed block.
+const seedCache = new Map<string, DemoState>()
+function originalSeed(seedDate: string): DemoState {
+  let seed = seedCache.get(seedDate)
+  if (!seed) {
+    seed = createSeedState(currentToday)
+    seedCache.set(seedDate, seed)
+  }
+  return seed
+}
+
 /**
- * Statistics facts for the seed campaigns and ad blocks (id < 1000).
- * Demo-created blocks have no stats; a deleted seed block's stats disappear.
+ * Statistics facts for the ORIGINAL seed ad blocks (id < 1000) that still exist.
+ * Status changes and edits never alter history; deleting a block removes its stats.
+ * Demo-created blocks have no stats.
  */
 export function useFacts(): StatFact[] {
-  const campaigns = useDemo((s) => s.campaigns)
-  const adBlocks = useDemo((s) => s.adBlocks)
   const seedDate = useDemo((s) => s.seedDate)
+  // primitive selector: only recomputes when a seed block is added/removed
+  const seedIds = useDemo((s) =>
+    s.adBlocks
+      .filter((b) => b.id < FIRST_USER_ID)
+      .map((b) => b.id)
+      .join(','),
+  )
   return useMemo(() => {
-    void seedDate // the date the seed was generated for; regenerate when it changes
+    const alive = new Set(seedIds === '' ? [] : seedIds.split(',').map(Number))
+    const seed = originalSeed(seedDate)
     return generateFacts(
-      { campaigns, adBlocks: adBlocks.filter((b) => b.id < FIRST_USER_ID) },
+      { campaigns: seed.campaigns, adBlocks: seed.adBlocks.filter((b) => alive.has(b.id)) },
       currentToday,
     )
-  }, [campaigns, adBlocks, seedDate])
+  }, [seedDate, seedIds])
 }
 
 export interface Account {
