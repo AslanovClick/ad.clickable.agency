@@ -592,7 +592,21 @@ test('finish before start shows dateOrder error', ...)
 
 ---
 
-### Task 18: Вычитка UK, e2e smoke, README и деплой
+### Task 18: Unit-тесты (отложенные из Tasks 1–17)
+
+**Решение заказчика (2026-11-26):** чтобы было быстрее, Tasks 1–17 пропускают шаги «Write failing tests» / «Run → FAIL / PASS»; их проверка — `npx tsc --noEmit` и `npm run build`. Все тесты, описанные в Step 1 задач 1–17, пишутся здесь.
+
+**Files:**
+- Create: `tests/unit/*.test.ts(x)`, как названо в задачах 1–17.
+
+- [ ] **Step 1:** Для каждой задачи 1–17 написать тесты из её Step 1 (имена файлов и утверждения как в задаче), включая тесты из Review Focus.
+- [ ] **Step 2:** Run `npm test`. Падение теста = баг в коде или в тесте: разобраться и чинить код, если поведение расходится со спекой/планом; тест менять только если он сам противоречит плану. Каждое исправление кода — отдельный коммит `fix: …`.
+- [ ] **Step 3:** Run `npm test` → всё PASS, вывод без предупреждений.
+- [ ] **Step 4:** Commit `test: unit tests for data, logic and ui`.
+
+---
+
+### Task 19: Вычитка UK, e2e smoke, README и деплой
 
 **Files:**
 - Create: `tests/e2e/routes.spec.ts`, `tests/e2e/flows.spec.ts`, `README.md`, `vercel.json`
