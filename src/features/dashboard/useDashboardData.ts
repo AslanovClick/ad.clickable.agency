@@ -136,6 +136,11 @@ export function useDashboardData() {
     [facts, range, previous],
   )
   const avgSpend = useMemo(() => avgDailySpend(facts, today), [facts, today])
+  // The 90-day tab has no earlier statistics: there is nothing to compare with.
+  const hasPrevious = useMemo(
+    () => aggregate(facts, { ...previous, groupBy: [] }).length > 0,
+    [facts, previous],
+  )
 
   return {
     hydrated,
@@ -145,6 +150,7 @@ export function useDashboardData() {
     today,
     range,
     previous,
+    hasPrevious,
     avgSpend,
     ...data,
   }

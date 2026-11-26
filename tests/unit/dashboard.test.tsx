@@ -136,6 +136,15 @@ describe('Dashboard', () => {
     expect(seven).not.toBe(ninety)
   })
 
+  test('the 90-day tab says there is no earlier data instead of a comparison range', async () => {
+    const user = userEvent.setup()
+    await ready()
+    expect(screen.getByText(/^Last 30 days · compared with /)).toBeInTheDocument()
+    await user.click(screen.getByRole('tab', { name: '90 days' }))
+    expect(await screen.findByText('Last 90 days · no earlier data to compare with')).toBeInTheDocument()
+    expect(screen.queryByText(/compared with/)).not.toBeInTheDocument()
+  })
+
   test('shows a skeleton while switching the period', async () => {
     const user = userEvent.setup()
     await ready()

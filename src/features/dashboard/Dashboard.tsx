@@ -58,11 +58,15 @@ export function Dashboard() {
           <p className={styles.caption}>
             {/* Dates depend on the visitor's clock: render them only on the client. */}
             {d.hydrated ? (
-              t('period.compare', {
-                count: d.days,
-                from: fmtDate(d.previous.from, locale),
-                to: fmtDate(d.previous.to, locale),
-              })
+              d.hasPrevious ? (
+                t('period.compare', {
+                  count: d.days,
+                  from: fmtDate(d.previous.from, locale),
+                  to: fmtDate(d.previous.to, locale),
+                })
+              ) : (
+                t('period.noCompare', { count: d.days })
+              )
             ) : (
               <Skeleton width={260} height={12} />
             )}

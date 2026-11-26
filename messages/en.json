@@ -220,7 +220,8 @@
       "label": "Period",
       "title": "Performance",
       "days": "{count} days",
-      "compare": "Last {count} days · compared with {from} – {to}"
+      "compare": "Last {count} days · compared with {from} – {to}",
+      "noCompare": "Last {count} days · no earlier data to compare with"
     },
     "kpi": {
       "label": "Key figures",
