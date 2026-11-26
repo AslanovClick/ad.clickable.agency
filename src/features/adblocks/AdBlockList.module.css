@@ -1,0 +1,110 @@
+.btnIcon {
+  width: 18px;
+  height: 18px;
+}
+
+.id {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.date {
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 15rem;
+}
+
+.titleLink,
+.titleText {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.titleLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.campaignCell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.campaignLink {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.campaignLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sub {
+  color: var(--color-text-faint);
+  font-size: 0.8125rem;
+}
+
+.reason {
+  display: inline-flex;
+  border-radius: var(--radius-pill);
+  cursor: help;
+}
+
+.reason:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.review {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  color: var(--status-review);
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.flash td {
+  animation: flash 2.4s var(--ease);
+}
+
+@keyframes flash {
+  0%,
+  45% {
+    background-color: rgba(16, 185, 129, 0.16);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+
+  .flash td {
+    animation: none;
+    background-color: rgba(16, 185, 129, 0.12);
+  }
+}

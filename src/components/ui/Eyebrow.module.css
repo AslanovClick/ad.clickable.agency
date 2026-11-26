@@ -17,5 +17,5 @@
   height: 6px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: var(--color-accent);
+  background: var(--eyebrow-dot, var(--color-accent));
 }

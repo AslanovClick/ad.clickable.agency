@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { Button, DateRangePicker, MultiSelect, type DateRangeValue } from '@/components/ui'
+import { DateRangePicker, FilterBar, FilterCell, MultiSelect, type DateRangeValue } from '@/components/ui'
 import type { Campaign, CampaignStatus } from '@/lib/data/types'
 import styles from './CampaignFilters.module.css'
 
@@ -40,17 +40,8 @@ export function CampaignFilters({ campaigns, today, onApply, disabled }: Campaig
   const [draft, setDraft] = useState<CampaignFilterValue>(EMPTY_FILTERS)
 
   return (
-    <form
-      className={styles.row}
-      role="search"
-      aria-label={t('label')}
-      onSubmit={(e) => {
-        e.preventDefault()
-        onApply(draft)
-      }}
-    >
-      <div className={styles.cell}>
-        <span className={styles.label}>{t('created')}</span>
+    <FilterBar label={t('label')} applyLabel={tc('apply')} onSubmit={() => onApply(draft)} disabled={disabled}>
+      <FilterCell label={t('created')}>
         <DateRangePicker
           value={draft.date}
           onChange={(date) => setDraft((d) => ({ ...d, date }))}
@@ -61,11 +52,8 @@ export function CampaignFilters({ campaigns, today, onApply, disabled }: Campaig
           aria-label={t('created')}
           className={styles.date}
         />
-      </div>
-      <div className={styles.cell}>
-        <span className={styles.label}>
-          {t('campaign')}
-        </span>
+      </FilterCell>
+      <FilterCell label={t('campaign')}>
         <MultiSelect
           options={campaigns.map((c) => ({ value: c.id, label: c.title, hint: `#${c.id}` }))}
           value={draft.campaignIds}
@@ -74,9 +62,8 @@ export function CampaignFilters({ campaigns, today, onApply, disabled }: Campaig
           disabled={disabled}
           aria-label={t('campaign')}
         />
-      </div>
-      <div className={styles.cell}>
-        <span className={styles.label}>{t('status')}</span>
+      </FilterCell>
+      <FilterCell label={t('status')}>
         <MultiSelect
           options={CAMPAIGN_STATUSES.map((s) => ({ value: s, label: ts(s) }))}
           value={draft.statuses}
@@ -86,10 +73,7 @@ export function CampaignFilters({ campaigns, today, onApply, disabled }: Campaig
           disabled={disabled}
           aria-label={t('status')}
         />
-      </div>
-      <Button type="submit" variant="dark" disabled={disabled} className={styles.apply}>
-        {tc('apply')}
-      </Button>
-    </form>
+      </FilterCell>
+    </FilterBar>
   )
 }

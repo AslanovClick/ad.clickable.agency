@@ -276,7 +276,83 @@
       }
     }
   },
-  "adblocks": {},
+  "adblocks": {
+    "title": "Your ad blocks",
+    "add": {
+      "mobile-banner": "Add mobile",
+      "clickunder": "Add clickunder",
+      "video": "Add video",
+      "brand-logo": "Add brand logo"
+    },
+    "filters": {
+      "label": "Filters",
+      "created": "Created",
+      "allTime": "All time",
+      "adBlock": "Ad block",
+      "adBlockPlaceholder": "All ad blocks",
+      "status": "Status",
+      "statusPlaceholder": "All statuses"
+    },
+    "columns": {
+      "id": "ID",
+      "createdAt": "Created at",
+      "title": "Title",
+      "campaign": "Campaign",
+      "status": "Status",
+      "spent": "Spent (30d)",
+      "action": "Action"
+    },
+    "campaignDisabled": "Campaign disabled",
+    "campaignMissing": "Campaign deleted",
+    "reviewing": "Moderation in progress",
+    "thumb": {
+      "logo": "Logo video",
+      "video": "Video file",
+      "none": "No file uploaded"
+    },
+    "actions": {
+      "menu": "Actions for {title}",
+      "edit": "Edit",
+      "statistics": "Statistics",
+      "copy": "Copy",
+      "pause": "Pause",
+      "activate": "Activate",
+      "archive": "Archive",
+      "restore": "Restore",
+      "delete": "Delete"
+    },
+    "archive": {
+      "title": "Archive ad block?",
+      "text": "Ad block “{title}” will stop serving and move to the archive. You can restore it later.",
+      "confirm": "Archive"
+    },
+    "delete": {
+      "title": "Delete ad block?",
+      "text": "Ad block “{title}” will be deleted. This cannot be undone.",
+      "confirm": "Delete ad block"
+    },
+    "toast": {
+      "copied": "Ad block copied",
+      "paused": "Ad block paused",
+      "activated": "Ad block activated",
+      "archived": "Ad block archived",
+      "restored": "Ad block restored",
+      "deleted": "Ad block deleted"
+    },
+    "empty": {
+      "title": {
+        "mobile-banner": "No mobile ad blocks yet",
+        "clickunder": "No clickunder ad blocks yet",
+        "video": "No video ad blocks yet",
+        "brand-logo": "No brand logo ad blocks yet"
+      },
+      "text": "Add your first ad block and it will appear here."
+    },
+    "emptyFiltered": {
+      "title": "Nothing found",
+      "text": "No ad blocks match the selected filters."
+    }
+  },
   "form": {
     "basics": "Basics",
     "title": "Title",

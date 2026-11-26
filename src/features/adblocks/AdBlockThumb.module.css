@@ -1,0 +1,68 @@
+.sticker {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 3px;
+  box-sizing: border-box;
+  width: 56px;
+  height: 32px;
+  padding: 0 4px 0 8px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(10, 10, 10, 0.1);
+  overflow: hidden;
+}
+
+.stickerText {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 7px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.stickerCta {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.video,
+.logo {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  color: #fff;
+  cursor: help;
+}
+
+.video {
+  width: 56px;
+  height: 32px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--format-video) 80%, #0a0a0a), #0a0a0a);
+}
+
+.logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--format-brand-logo) 85%, #0a0a0a), #0a0a0a);
+}
+
+.video:focus-visible,
+.logo:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.play {
+  width: 12px;
+  height: 12px;
+}
