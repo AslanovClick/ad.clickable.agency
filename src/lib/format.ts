@@ -14,6 +14,7 @@ export function fmtMoney(v: number, locale: Locale): string {
   return new Intl.NumberFormat(INTL_TAG[locale], {
     style: 'currency',
     currency: 'USD',
+    currencyDisplay: 'narrowSymbol',
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(safe(v))

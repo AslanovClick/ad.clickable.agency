@@ -20,5 +20,6 @@ export function downloadCsv(filename: string, csv: string): void {
   document.body.appendChild(a)
   a.click()
   a.remove()
-  URL.revokeObjectURL(url)
+  // The download is asynchronous; revoking immediately can cancel it in some browsers.
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
