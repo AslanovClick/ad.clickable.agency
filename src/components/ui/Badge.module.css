@@ -1,0 +1,93 @@
+.badge {
+  --badge-c: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  height: 26px;
+  padding: 0 0.6875rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-alt);
+  color: var(--color-text);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.sm {
+  height: 20px;
+  padding: 0 0.5rem;
+  gap: 0.3125rem;
+  font-size: 0.6875rem;
+}
+
+.tinted {
+  background: color-mix(in srgb, var(--badge-c) 11%, var(--color-bg));
+}
+
+.neutral {
+  color: var(--color-text-muted);
+}
+
+.dark {
+  background: var(--color-text);
+  color: #f5f5f5;
+}
+
+.outline {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  color: var(--color-text-muted);
+}
+
+.accent {
+  color: var(--color-accent);
+}
+
+.dot {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--badge-c);
+}
+
+.pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--badge-c);
+  animation: pulse 1.6s var(--ease) infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+.icon {
+  display: inline-flex;
+}
+
+.icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse::after {
+    animation: none;
+    opacity: 0;
+  }
+}

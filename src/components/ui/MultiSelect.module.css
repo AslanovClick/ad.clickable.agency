@@ -1,0 +1,302 @@
+.control {
+  align-items: center;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-right: 0.625rem;
+  cursor: text;
+}
+
+.values {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  height: 28px;
+  padding: 0 4px 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-alt);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  color: var(--color-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  animation: chipIn var(--dur-fast) var(--ease) both;
+}
+
+.chipLabel {
+  min-width: 0;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chipRemove {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-faint);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.chipRemove:hover {
+  background: var(--color-text);
+  color: #fff;
+}
+
+.chipRemove svg {
+  width: 12px;
+  height: 12px;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-text);
+  color: #f5f5f5;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.inputWrap {
+  position: relative;
+  display: flex;
+  flex: 1 1 64px;
+  min-width: 64px;
+  align-items: center;
+}
+
+.inputWrapSingle {
+  flex-basis: 100%;
+}
+
+.input.input {
+  height: 32px;
+}
+
+.readOnly {
+  cursor: pointer;
+  caret-color: transparent;
+}
+
+.singleValue {
+  position: absolute;
+  inset: 0 0 0 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  color: var(--color-text);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.clear {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-faint);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.clear:hover {
+  color: var(--color-text);
+}
+
+.clear svg {
+  width: 14px;
+  height: 14px;
+}
+
+.chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-muted);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* Listbox (portal) */
+.list {
+  z-index: 400;
+  max-width: min(420px, calc(100vw - 16px));
+  max-height: 300px;
+  margin: 0;
+  padding: 0.375rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  animation: listIn 140ms var(--ease) both;
+}
+
+.list[data-side='top'] {
+  animation-name: listInUp;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 38px;
+  padding: 0.4375rem 0.625rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  user-select: none;
+}
+
+.option.active {
+  background: var(--color-bg-alt);
+}
+
+.option.disabled {
+  color: var(--color-text-faint);
+  cursor: not-allowed;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid rgba(10, 10, 10, 0.28);
+  border-radius: 4px;
+  color: #fff;
+}
+
+.mark svg {
+  width: 11px;
+  height: 11px;
+  opacity: 0;
+}
+
+.selected .mark {
+  background: var(--color-text);
+  border-color: var(--color-text);
+}
+
+.selected .mark svg {
+  opacity: 1;
+}
+
+/* Single mode: just a check, no box */
+.markSingle {
+  border: 0;
+  color: var(--color-text);
+}
+
+.selected .markSingle {
+  background: transparent;
+}
+
+.selected .markSingle svg {
+  opacity: 1;
+}
+
+.selected:not(.active) .optionLabel {
+  font-weight: 600;
+}
+
+.optionLabel {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  flex-shrink: 0;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  color: var(--color-text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  padding: 0.875rem 0.625rem;
+  font-size: 0.875rem;
+  color: var(--color-text-faint);
+  text-align: center;
+}
+
+@keyframes chipIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes listIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes listInUp {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip,
+  .list {
+    animation: none;
+  }
+
+  .chevron,
+  .chipRemove,
+  .clear {
+    transition: none;
+  }
+}

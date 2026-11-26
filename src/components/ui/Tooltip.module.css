@@ -1,0 +1,65 @@
+/* The wrapper does not take part in layout; the child is the anchor. */
+.anchor {
+  display: contents;
+}
+
+.tip {
+  z-index: 500;
+  max-width: 260px;
+  padding: 0.4375rem 0.6875rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-text);
+  color: #f5f5f5;
+  font-size: 0.78125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  pointer-events: none;
+  box-shadow: var(--shadow-sm);
+  animation: tipIn 140ms var(--ease) both;
+}
+
+.tip[data-side='bottom'] {
+  animation-name: tipInDown;
+}
+
+.tip[data-side='left'] {
+  animation-name: tipInLeft;
+}
+
+.tip[data-side='right'] {
+  animation-name: tipInRight;
+}
+
+@keyframes tipIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+@keyframes tipInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes tipInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(3px);
+  }
+}
+
+@keyframes tipInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tip {
+    animation: none;
+  }
+}

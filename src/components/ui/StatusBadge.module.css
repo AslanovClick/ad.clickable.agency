@@ -1,0 +1,4 @@
+/* Disabled / archived read as quiet grey, not as a colour. */
+.muted {
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,178 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.32);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: fadeIn var(--dur-fast) var(--ease) both;
+}
+
+/* Floating panel with a 12px inset, like v3 overlays */
+.panel {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--drawer-w, 460px), calc(100vw - 24px));
+  background: var(--color-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  outline: none;
+  animation: slideInRight var(--dur-med) var(--ease) both;
+}
+
+.right .panel {
+  right: 12px;
+}
+
+.left .panel {
+  left: 12px;
+  animation-name: slideInLeft;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1.5rem 1.25rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.headings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  padding-top: 0.25rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: var(--ls-tight);
+}
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.5rem;
+}
+
+.bareBody {
+  padding: 0;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.625rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.root[data-state='closed'] .overlay {
+  animation: fadeOut var(--dur-fast) var(--ease) both;
+}
+
+.right[data-state='closed'] .panel {
+  animation: slideOutRight var(--dur-fast) var(--ease) both;
+}
+
+.left[data-state='closed'] .panel {
+  animation: slideOutLeft var(--dur-fast) var(--ease) both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0.4;
+    transform: translateX(calc(100% + 24px));
+  }
+}
+
+@keyframes slideOutRight {
+  to {
+    opacity: 0.4;
+    transform: translateX(calc(100% + 24px));
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0.4;
+    transform: translateX(calc(-100% - 24px));
+  }
+}
+
+@keyframes slideOutLeft {
+  to {
+    opacity: 0.4;
+    transform: translateX(calc(-100% - 24px));
+  }
+}
+
+@media (max-width: 640px) {
+  .panel {
+    top: 8px;
+    bottom: 8px;
+    width: min(var(--drawer-w, 460px), calc(100vw - 16px));
+  }
+
+  .right .panel {
+    right: 8px;
+  }
+
+  .left .panel {
+    left: 8px;
+  }
+
+  .header {
+    padding: 1.25rem 1.25rem 1rem;
+  }
+
+  .body {
+    padding: 1.25rem;
+  }
+
+  .footer {
+    padding: 0.875rem 1.25rem;
+  }
+
+  .footer > * {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .panel,
+  .root[data-state='closed'] .overlay,
+  .right[data-state='closed'] .panel,
+  .left[data-state='closed'] .panel {
+    animation: none;
+  }
+}

@@ -1,0 +1,199 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: fadeIn var(--dur-fast) var(--ease) both;
+}
+
+/* Frame centres the panel and scrolls tall dialogs; clicks pass to the overlay. */
+.frame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  pointer-events: none;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: calc(100dvh - 3rem);
+  background: var(--color-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  outline: none;
+  pointer-events: auto;
+  animation: panelIn var(--dur-med) var(--ease) both;
+}
+
+.sm {
+  max-width: 440px;
+}
+
+.md {
+  max-width: 560px;
+}
+
+.lg {
+  max-width: 880px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.625rem 1.75rem 0;
+}
+
+.headings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  min-width: 0;
+  padding-top: 0.25rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: var(--ls-tight);
+  color: var(--color-text);
+}
+
+.sm .title {
+  font-size: 1.1875rem;
+}
+
+.description {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.close {
+  margin: -0.125rem -0.375rem 0 0;
+}
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.25rem 1.75rem 1.5rem;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.625rem;
+  padding: 1rem 1.75rem 1.5rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.header + .footer {
+  margin-top: 1.5rem;
+}
+
+.root[data-state='closed'] .overlay {
+  animation: fadeOut var(--dur-fast) var(--ease) both;
+}
+
+.root[data-state='closed'] .panel {
+  animation: panelOut var(--dur-fast) var(--ease) both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+@keyframes panelOut {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+}
+
+/* Phones: bottom sheet */
+@media (max-width: 640px) {
+  .frame {
+    align-items: flex-end;
+    padding: 0.5rem 0 0;
+  }
+
+  .panel {
+    max-width: none;
+    max-height: calc(100dvh - 0.5rem);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .header {
+    padding: 1.375rem 1.25rem 0;
+  }
+
+  .body {
+    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  .footer {
+    padding: 0.875rem 1.25rem 1.25rem;
+  }
+
+  .footer > * {
+    flex: 1 1 auto;
+  }
+
+  @keyframes panelIn {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes panelOut {
+    to {
+      transform: translateY(100%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .panel,
+  .root[data-state='closed'] .overlay,
+  .root[data-state='closed'] .panel {
+    animation: none;
+  }
+}

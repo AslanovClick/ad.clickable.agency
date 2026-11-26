@@ -1,0 +1,35 @@
+.wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.wrap .textarea {
+  display: block;
+  min-height: 112px;
+  padding: 0.75rem 0.875rem;
+  resize: vertical;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  outline: none;
+}
+
+.textarea::placeholder {
+  color: var(--color-text-faint);
+  opacity: 1;
+}
+
+.count {
+  align-self: flex-end;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.countFull {
+  color: var(--color-accent);
+}

@@ -1,0 +1,135 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.size {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.sizeLabel {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.sizeSelectWrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.sizeSelectWrap::after {
+  content: '';
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -5px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.sizeSelect {
+  height: 32px;
+  padding: 0 1.875rem 0 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.sizeSelect:hover {
+  border-color: var(--color-text);
+}
+
+.range {
+  margin: 0 0 0 auto;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pages {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.list {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.page:hover {
+  background: rgba(10, 10, 10, 0.05);
+  color: var(--color-text);
+}
+
+.current,
+.current:hover {
+  background: var(--color-text);
+  color: #f5f5f5;
+}
+
+.gap {
+  min-width: 20px;
+  text-align: center;
+  color: var(--color-text-faint);
+}
+
+@media (max-width: 640px) {
+  .root {
+    justify-content: space-between;
+  }
+
+  .range {
+    margin-left: 0;
+  }
+
+  .list {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .sizeSelect {
+    transition: none;
+  }
+}

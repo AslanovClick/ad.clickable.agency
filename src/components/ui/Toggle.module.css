@@ -1,0 +1,110 @@
+.root {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.labelFirst {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+
+.bare {
+  display: inline-flex;
+}
+
+.disabled {
+  opacity: 0.45;
+}
+
+.track {
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 10, 10, 0.16);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.track:hover:not(:disabled) {
+  background: rgba(10, 10, 10, 0.24);
+}
+
+.track:disabled {
+  cursor: not-allowed;
+}
+
+.track:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.on,
+.on:hover:not(:disabled) {
+  background: var(--color-text);
+}
+
+.on .knob {
+  transform: translateX(16px);
+}
+
+.sm {
+  width: 32px;
+  height: 20px;
+}
+
+.sm .knob {
+  width: 14px;
+  height: 14px;
+}
+
+.sm.on .knob {
+  transform: translateX(12px);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.description {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .knob {
+    transition: none;
+  }
+}
