@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { findRawKeys, visibleTextProblems, waitForHydration, watchErrors, type Locale } from './helpers'
+import { findRawKeys, messages, visibleTextProblems, waitForHydration, watchErrors, type Locale } from './helpers'
 
 /** First seed ad block of each format (seed ids 1–20 in a fixed order). */
 const FIRST_ID = { 'mobile-banner': 1, clickunder: 3, video: 6, 'brand-logo': 9 } as const
@@ -28,6 +28,10 @@ const ADVERTISER_ROUTES = [
 test.describe('raw key detector', () => {
   test('flags message keys but not domains, e-mails, files or numbers', () => {
     expect(findRawKeys('Missing campaigns.title here and form.nav.basics')).toEqual(['campaigns.title', 'form.nav.basics'])
+    expect(findRawKeys('generalSettings.title adblocks.add.mobile-banner')).toEqual([
+      'generalSettings.title',
+      'adblocks.add.mobile-banner',
+    ])
     expect(
       findRawKeys(
         'demo@clickable.agency ad.clickable.agency example-casino.com https://example.com/landing?x=1 logo-casino.mp4 4,626.09 1.5 e.g. INV-1000',
@@ -53,6 +57,14 @@ for (const locale of ['en', 'uk'] as Locale[]) {
 
         await expect(page.locator('h1').first()).toBeVisible()
         expect(await visibleTextProblems(page)).toEqual([])
+        if (route.includes('?id=')) {
+          // The seed record must load, not the "not found" empty state.
+          const m = messages[locale]
+          const body = page.locator('body')
+          for (const text of [m.campaigns.notFound, m.adblocks.notFound, m.common.notFound]) {
+            await expect(body).not.toContainText(text)
+          }
+        }
         expect(errors).toEqual([])
       })
     }

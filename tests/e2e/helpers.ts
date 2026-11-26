@@ -45,7 +45,9 @@ export const fmtUsd = (n: number) =>
 
 // ---- "raw message key" detection -------------------------------------------
 
-const KEY_RE = /\b[a-z]+\.[a-zA-Z]+\b/g
+// Lower-case first letter, then camelCase allowed: catches `generalSettings.title`
+// (next-intl prints missing keys as `namespace.key`).
+const KEY_RE = /\b[a-z][a-zA-Z]*\.[a-zA-Z]+\b/g
 
 /** Second-level parts that make `word.word` a domain, not a message key. */
 const DOMAIN_TLDS = new Set([
