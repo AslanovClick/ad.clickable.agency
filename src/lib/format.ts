@@ -20,6 +20,17 @@ export function fmtMoney(v: number, locale: Locale): string {
   }).format(safe(v))
 }
 
+/** Whole-dollar amounts without cents (quick amounts, limits in hints): `$1,000`. */
+export function fmtMoneyWhole(v: number, locale: Locale): string {
+  return new Intl.NumberFormat(INTL_TAG[locale], {
+    style: 'currency',
+    currency: 'USD',
+    currencyDisplay: 'narrowSymbol',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(safe(v))
+}
+
 export function fmtNumber(v: number, locale: Locale, digits = 0): string {
   return new Intl.NumberFormat(INTL_TAG[locale], {
     minimumFractionDigits: 0,

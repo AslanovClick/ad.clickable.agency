@@ -1,0 +1,345 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--color-bg);
+}
+
+/* ---------- sticky column ---------- */
+
+.aside {
+  position: sticky;
+  top: var(--shell-banner-h, 32px);
+  flex-shrink: 0;
+  width: var(--shell-sidebar-w, 264px);
+  height: calc(100dvh - var(--shell-banner-h, 32px));
+  border-right: 1px solid var(--color-line);
+  z-index: 20;
+}
+
+.drawer {
+  height: 100%;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  height: var(--shell-topbar-h, 72px);
+  padding: 0 1.25rem 0 1.5rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.logoLink {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-sm);
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.logoLink:hover {
+  opacity: 0.82;
+}
+
+.logoFull {
+  display: block;
+  width: auto;
+  height: 19px;
+}
+
+.logoIcon {
+  display: none;
+  width: auto;
+  height: 20px;
+}
+
+.nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem 0.75rem 1.5rem;
+  scrollbar-width: thin;
+}
+
+.list,
+.children {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ---------- items ---------- */
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  height: 42px;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: 0.90625rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.item:hover {
+  background: var(--color-bg-subtle);
+  color: var(--color-text);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: -2px;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.active {
+  background: var(--color-bg-subtle);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.badgeSkeleton {
+  flex-shrink: 0;
+}
+
+/* ---------- groups ---------- */
+
+.groupActive {
+  color: var(--color-text);
+}
+
+.chevron {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-faint);
+  transition: transform var(--dur-med) var(--ease);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.children {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 2px 0 6px;
+  animation: childrenIn var(--dur-med) var(--ease) both;
+}
+
+/* Guide line under the group icon. */
+.children::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: calc(0.875rem + 8.5px);
+  width: 1px;
+  background: var(--color-line);
+}
+
+.child {
+  height: 36px;
+  padding-left: 2.75rem;
+  font-size: 0.875rem;
+}
+
+@keyframes childrenIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- rail fly-out menu ---------- */
+
+.flyoutTitle {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-wide);
+  color: var(--color-text-faint);
+}
+
+.menuDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+/* ---------- drawer footer ---------- */
+
+.drawerFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-shrink: 0;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.footerLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-wide);
+  color: var(--color-text-muted);
+}
+
+/* ---------- rail: icons only (768–1279px) ---------- */
+
+@media (max-width: 1279px) {
+  .aside {
+    width: 72px;
+  }
+
+  .aside .brand {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .aside .logoFull {
+    display: none;
+  }
+
+  .aside .logoIcon {
+    display: block;
+  }
+
+  .aside .nav {
+    padding: 1rem 0.75rem;
+    scrollbar-width: none;
+  }
+
+  .aside .item {
+    justify-content: center;
+    width: 48px;
+    height: 44px;
+    padding: 0;
+  }
+
+  /* Visually hidden, still the accessible name. */
+  .aside .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .aside .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .aside .dot {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+  }
+
+  .aside .badge,
+  .aside .badgeSkeleton {
+    position: absolute;
+    top: 4px;
+    right: 1px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    font-size: 0.625rem;
+    box-shadow: 0 0 0 2px var(--color-bg);
+  }
+
+  .aside .chevron {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .aside {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .chevron,
+  .logoLink {
+    transition: none;
+  }
+
+  .children {
+    animation: none;
+  }
+}

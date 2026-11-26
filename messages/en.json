@@ -100,9 +100,59 @@
     "profile": "Profile",
     "logout": "Log out"
   },
-  "shell": {},
+  "shell": {
+    "demoBanner": "Demo environment · test data",
+    "demoBannerHint": "Changes are saved only in this browser",
+    "skipToContent": "Skip to content",
+    "mainNav": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "finance": "Account finances",
+    "balanceLow": "Balance is below your alert threshold of {amount}",
+    "accountMenu": "Account menu",
+    "resetDemo": "Reset demo data",
+    "resetTitle": "Reset demo data?",
+    "resetText": "Everything you created or changed in this demo will be deleted and the original test data will be restored.",
+    "resetConfirm": "Reset data",
+    "resetDone": "Demo data restored",
+    "locales": {
+      "en": {
+        "short": "EN",
+        "name": "English"
+      },
+      "uk": {
+        "short": "UK",
+        "name": "Українська"
+      }
+    },
+    "recharge": {
+      "eyebrow": "Balance recharge",
+      "title": "Top up your balance",
+      "description": "Request an invoice and pay it by bank transfer. The balance is credited once the payment arrives.",
+      "amount": "Amount",
+      "amountHint": "From {min} to {max}",
+      "quickAmounts": "Quick amounts",
+      "method": "Payment method",
+      "wire": "Wire (USD)",
+      "wireHint": "Bank transfer · credited in 1–3 business days",
+      "details": "Payment details",
+      "demoBadge": "DEMO",
+      "beneficiary": "Beneficiary",
+      "iban": "IBAN",
+      "swift": "SWIFT",
+      "reference": "Reference",
+      "demoNote": "These are demo details. Do not send real money.",
+      "submit": "Request invoice",
+      "requested": "Invoice {id} requested",
+      "successText": "Pay it by bank transfer with {ref} in the payment reference. The balance is credited once the payment arrives; you can follow its status on the Balance page.",
+      "goToBalance": "Open Balance",
+      "done": "Done"
+    }
+  },
   "auth": {},
-  "dashboard": {},
+  "dashboard": {
+    "title": "Account overview"
+  },
   "campaigns": {},
   "adblocks": {},
   "form": {},
@@ -128,5 +178,14 @@
   },
   "empty": {},
   "toast": {},
-  "validation": {}
+  "validation": {
+    "required": "This field is required",
+    "number": "Enter a number",
+    "min": "Must be at least {min}",
+    "max": "Must be at most {max}",
+    "url": "Enter a valid URL starting with http:// or https://",
+    "dateOrder": "The end date cannot be earlier than the start date",
+    "passwordMatch": "Passwords do not match",
+    "passwordLength": "Use at least {min} characters"
+  }
 }
