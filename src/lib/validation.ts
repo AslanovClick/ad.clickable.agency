@@ -6,6 +6,7 @@ export type FieldError =
   | 'dateOrder'
   | 'passwordMatch'
   | 'passwordLength'
+  | 'email'
 
 /**
  * Parses a user-entered number. Accepts surrounding spaces, a single ',' or '.'
@@ -54,4 +55,11 @@ export function validateDateOrder(start: string | null, finish: string | null): 
   const f = Date.parse(finish)
   if (Number.isNaN(s) || Number.isNaN(f)) return null
   return f < s ? 'dateOrder' : null
+}
+
+/** Loose e-mail check: something@domain.tld, no spaces. Empty is 'required'. */
+export function validateEmail(v: string): FieldError | null {
+  const s = v.trim()
+  if (s === '') return 'required'
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s) ? null : 'email'
 }

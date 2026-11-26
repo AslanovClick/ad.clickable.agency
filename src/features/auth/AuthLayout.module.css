@@ -1,0 +1,237 @@
+/* Desktop: form column (top / main / foot) on the left, dark brand panel on the right. */
+.root {
+  --auth-gutter: clamp(24px, 4vw, 56px);
+  --auth-dark: #0a0a0a;
+  --auth-on-dark: #f5f5f5;
+  --auth-on-dark-muted: rgba(245, 245, 245, 0.6);
+  --auth-dark-line: rgba(245, 245, 245, 0.14);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    'top panel'
+    'main panel'
+    'foot panel';
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--color-bg-subtle);
+}
+
+.top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 28px var(--auth-gutter) 0;
+}
+
+.logoLink {
+  display: inline-flex;
+  border-radius: var(--radius-sm);
+}
+
+.logo {
+  display: block;
+  width: auto;
+  height: 24px;
+}
+
+.main {
+  grid-area: main;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px var(--auth-gutter);
+}
+
+.main:focus {
+  outline: none;
+}
+
+.card {
+  width: 100%;
+  max-width: 448px;
+  padding: 40px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+}
+
+.foot {
+  grid-area: foot;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 var(--auth-gutter) 28px;
+  color: var(--color-text-faint);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.footDot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+/* Dark brand panel, in the spirit of the v3 hero */
+.panel {
+  grid-area: panel;
+  align-self: start;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 560px;
+  padding: clamp(40px, 5vw, 72px);
+  overflow: hidden;
+  background: var(--auth-dark);
+  color: var(--auth-on-dark);
+  container-type: inline-size;
+}
+
+.eyebrow {
+  color: var(--auth-on-dark-muted);
+}
+
+.headline {
+  margin: auto 0;
+  padding: 2rem 0;
+  font-size: clamp(3rem, 15.5cqi, 7.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  animation: titleUp var(--dur-slow) var(--ease) 80ms both;
+}
+
+/* The full stop is a red dot, like the v3 accents */
+.dot {
+  display: inline-block;
+  width: 0.17em;
+  height: 0.17em;
+  margin-left: 0.06em;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--auth-dark-line);
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1.125rem 0;
+  border-bottom: 1px solid var(--auth-dark-line);
+}
+
+.factValue {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: var(--ls-tight);
+  text-transform: uppercase;
+}
+
+.factText {
+  color: var(--auth-on-dark-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@keyframes titleUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Below 1024px the panel becomes a compact dark header strip under the logo row. */
+@media (max-width: 1023px) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+      'top'
+      'panel'
+      'main'
+      'foot';
+  }
+
+  .top {
+    position: relative;
+    z-index: 1;
+    padding: 20px var(--auth-gutter) 0;
+    background: var(--auth-dark);
+    /* covers the sub-pixel seam between the logo row and the dark strip */
+    box-shadow: 0 1px 0 var(--auth-dark);
+  }
+
+  .logo {
+    height: 20px;
+  }
+
+  .panel {
+    position: static;
+    height: auto;
+    min-height: 0;
+    gap: 0.75rem;
+    padding: 28px var(--auth-gutter) 32px;
+  }
+
+  .headline {
+    margin: 0;
+    padding: 0;
+    font-size: clamp(2.25rem, 8cqi, 3.5rem);
+  }
+
+  .facts {
+    display: none;
+  }
+
+  .main {
+    align-items: flex-start;
+    padding: 32px var(--auth-gutter);
+  }
+}
+
+@media (max-width: 639px) {
+  .root {
+    --auth-gutter: 16px;
+  }
+
+  .headline {
+    font-size: clamp(2rem, 10cqi, 2.75rem);
+  }
+
+  .main {
+    padding: 20px var(--auth-gutter) 28px;
+  }
+
+  .card {
+    padding: 28px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headline {
+    animation: none;
+  }
+}

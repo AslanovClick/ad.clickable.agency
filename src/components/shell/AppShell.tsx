@@ -1,10 +1,10 @@
 'use client'
 
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { usePathname } from '@/i18n/navigation'
 import { useDemoHydrated, useReviewTicker } from '@/lib/data/store'
-import { Drawer, ToastProvider } from '@/components/ui'
+import { Drawer, ToastProvider, useToast } from '@/components/ui'
 import { DemoBanner } from './DemoBanner'
 import { RechargeProvider } from './RechargeProvider'
 import { Sidebar } from './Sidebar'
@@ -35,6 +35,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <ToastProvider>
+      <WelcomeToast />
       <RechargeProvider>
         <div className={styles.shell}>
           <a href="#content" className={styles.skip}>
@@ -57,4 +58,26 @@ export function AppShell({ children }: { children: ReactNode }) {
       </RechargeProvider>
     </ToastProvider>
   )
+}
+
+/**
+ * Sign up lands on `/advertiser/home/?welcome=1`: show `toast.welcome` once,
+ * then strip the flag from the URL so a reload or a shared link does not repeat it.
+ */
+function WelcomeToast() {
+  const t = useTranslations('toast')
+  const toast = useToast()
+  const done = useRef(false)
+
+  useEffect(() => {
+    if (done.current) return
+    const url = new URL(window.location.href)
+    if (url.searchParams.get('welcome') !== '1') return
+    done.current = true
+    url.searchParams.delete('welcome')
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash)
+    toast.show({ kind: 'success', text: t('welcome') })
+  }, [toast, t])
+
+  return null
 }

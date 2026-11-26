@@ -149,7 +149,58 @@
       "done": "Done"
     }
   },
-  "auth": {},
+  "auth": {
+    "eyebrow": "Advertiser account",
+    "heroTitle": "Traffic that converts",
+    "factsLabel": "About the Clickable network",
+    "facts": {
+      "formats": {
+        "value": "4 ad formats",
+        "text": "Mobile sticker, Clickunder, Video and Brand logo in one account"
+      },
+      "geos": {
+        "value": "130+ GEOs",
+        "text": "Target by country, device, OS and browser"
+      },
+      "stats": {
+        "value": "Real time",
+        "text": "Statistics update while your campaigns run"
+      }
+    },
+    "homeLink": "Clickable, log in",
+    "demoNote": "Demo account: the fields are already filled in. Any e-mail and password will work.",
+    "email": "E-mail",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "passwordHint": "At least {min} characters",
+    "login": {
+      "title": "Log in",
+      "lead": "Welcome back. Log in to manage your campaigns and budget.",
+      "submit": "Log in",
+      "forgot": "Forgot password?",
+      "noAccount": "No account yet?",
+      "toSignup": "Create an account"
+    },
+    "signup": {
+      "title": "Create an account",
+      "lead": "Open an advertiser account and launch your first campaign today.",
+      "consent": "I agree to the Terms of Service and the Privacy Policy",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "toLogin": "Log in"
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "lead": "Enter the e-mail you signed up with. We will send you a link to set a new password.",
+      "submit": "Send reset link",
+      "back": "Back to log in",
+      "sentTitle": "Check your inbox",
+      "sentText": "We sent a password reset link to <b>{email}</b>. This is a demo, so no e-mail is actually sent.",
+      "retry": "Use a different e-mail"
+    }
+  },
   "dashboard": {
     "title": "Account overview"
   },
@@ -177,7 +228,9 @@
     "brand-logo": "Brand logo"
   },
   "empty": {},
-  "toast": {},
+  "toast": {
+    "welcome": "Welcome to Clickable! Your account is ready."
+  },
   "validation": {
     "required": "This field is required",
     "number": "Enter a number",
@@ -186,6 +239,8 @@
     "url": "Enter a valid URL starting with http:// or https://",
     "dateOrder": "The end date cannot be earlier than the start date",
     "passwordMatch": "Passwords do not match",
-    "passwordLength": "Use at least {min} characters"
+    "passwordLength": "Use at least {min} characters",
+    "email": "Enter a valid e-mail address",
+    "consent": "Accept the terms to continue"
   }
 }
