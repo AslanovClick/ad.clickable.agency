@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest'
-import { screen, waitFor, within } from '@testing-library/react'
+import { act, renderHook, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MessageList } from '@/features/messages/MessageList'
 import { BalancePage } from '@/features/balance/BalancePage'
-import { BALANCE_DAYS, buildBalanceSeries } from '@/features/balance/balanceSeries'
+import { BALANCE_DAYS, buildBalanceSeries, spendByDate } from '@/features/balance/balanceSeries'
 import { ProfileForm } from '@/features/profile/ProfileForm'
 import { buildTimeZoneOptions, gmtOffsetLabel } from '@/features/profile/timeZones'
 import { FinanceStrip } from '@/components/shell/FinanceStrip'
 import { Sidebar } from '@/components/shell/Sidebar'
-import { useDemo } from '@/lib/data/store'
+import { useDemo, useSeedFacts } from '@/lib/data/store'
 import type { Payment } from '@/lib/data/types'
 import { fmtMoney } from '@/lib/format'
 import { msg, renderWithProviders } from './helpers/render'
@@ -142,6 +142,16 @@ describe('balance', () => {
   test('the seed balance series ends at the store balance', () => {
     const { payments, balance } = useDemo.getState()
     const s = buildBalanceSeries(payments, new Map(), balance, TODAY)
+    expect(s.at(-1)!.balance).toBe(balance)
+  })
+
+  test('deleting a seed campaign keeps the balance series non-negative and ending at the balance', () => {
+    act(() => useDemo.getState().deleteCampaign(2))
+    const { result } = renderHook(() => useSeedFacts())
+    const { payments, balance } = useDemo.getState()
+    const s = buildBalanceSeries(payments, spendByDate(result.current, TODAY), balance, TODAY)
+    expect(s).toHaveLength(BALANCE_DAYS)
+    for (const p of s) expect(p.balance).toBeGreaterThanOrEqual(0)
     expect(s.at(-1)!.balance).toBe(balance)
   })
 })

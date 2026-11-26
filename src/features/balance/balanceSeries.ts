@@ -1,5 +1,6 @@
 import { addDays, parseISO } from 'date-fns'
 import { toIsoDate } from '@/lib/period'
+import { aggregate, type StatFact } from '@/lib/data/stats'
 import type { Payment } from '@/lib/data/types'
 
 export const BALANCE_DAYS = 90
@@ -12,6 +13,16 @@ export interface BalancePoint {
   topUp: number
   /** Spend of that day. */
   spent: number
+}
+
+/** Spend (costs) per ISO date for the last `days` days up to `today`. */
+export function spendByDate(facts: StatFact[], today: Date, days: number = BALANCE_DAYS): Map<string, number> {
+  const from = toIsoDate(addDays(today, -(days - 1)))
+  const map = new Map<string, number>()
+  for (const r of aggregate(facts, { from, to: toIsoDate(today), groupBy: ['date'] })) {
+    map.set(String(r.key.date), r.costs)
+  }
+  return map
 }
 
 const round2 = (v: number): number => Math.round((v + Number.EPSILON) * 100) / 100

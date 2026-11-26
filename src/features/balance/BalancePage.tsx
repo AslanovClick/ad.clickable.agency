@@ -16,16 +16,13 @@ import {
   type DataTableColumn,
 } from '@/components/ui'
 import type { Locale } from '@/i18n/routing'
-import { aggregate } from '@/lib/data/stats'
-import { getToday, useAccount, useDemo, useDemoHydrated, useFacts } from '@/lib/data/store'
+import { getToday, useAccount, useDemo, useDemoHydrated, useSeedFacts } from '@/lib/data/store'
 import type { Payment } from '@/lib/data/types'
 import { fmtDateTime, fmtMoney } from '@/lib/format'
-import { toIsoDate } from '@/lib/period'
 import { KpiTile } from '../shared/KpiTile'
 import { useRowFlash } from '../shared/useRowFlash'
 import { BalanceChart } from './BalanceChart'
-import { BALANCE_DAYS, buildBalanceSeries } from './balanceSeries'
-import { addDays } from 'date-fns'
+import { buildBalanceSeries, spendByDate } from './balanceSeries'
 import styles from './BalancePage.module.css'
 
 /** Newest first; ties by higher id. */
@@ -46,22 +43,15 @@ export function BalancePage() {
   const { balance, paid, spent } = useAccount()
   const payments = useDemo((s) => s.payments)
   const simulatePayment = useDemo((s) => s.simulatePayment)
-  const facts = useFacts()
+  // all seed blocks, deleted ones included: deleting a campaign does not refund its past spend
+  const facts = useSeedFacts()
   const today = useMemo(() => getToday(), [])
   const { flash, rowClassName } = useRowFlash()
 
-  const spendByDate = useMemo(() => {
-    const from = toIsoDate(addDays(today, -(BALANCE_DAYS - 1)))
-    const map = new Map<string, number>()
-    for (const r of aggregate(facts, { from, to: toIsoDate(today), groupBy: ['date'] })) {
-      map.set(String(r.key.date), r.costs)
-    }
-    return map
-  }, [facts, today])
-
+  const spend = useMemo(() => spendByDate(facts, today), [facts, today])
   const series = useMemo(
-    () => buildBalanceSeries(payments, spendByDate, balance, today),
-    [payments, spendByDate, balance, today],
+    () => buildBalanceSeries(payments, spend, balance, today),
+    [payments, spend, balance, today],
   )
   const rows = useMemo(() => [...payments].sort(byNewest), [payments])
 

@@ -481,6 +481,18 @@ export function useFacts(): StatFact[] {
   }, [seedDate, seedIds])
 }
 
+/**
+ * Statistics facts for ALL original seed ad blocks, including deleted ones.
+ * Used for the balance history: money already spent stays spent when a campaign or block is deleted.
+ */
+export function useSeedFacts(): StatFact[] {
+  const seedDate = useDemo((s) => s.seedDate)
+  return useMemo(() => {
+    const seed = originalSeed(seedDate)
+    return generateFacts({ campaigns: seed.campaigns, adBlocks: seed.adBlocks }, currentToday)
+  }, [seedDate])
+}
+
 export interface Account {
   balance: number
   paid: number
