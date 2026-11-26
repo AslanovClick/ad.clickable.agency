@@ -7,7 +7,6 @@ import { FORMATS } from '@/lib/data/formats'
 import type { StatRow } from '@/lib/data/stats'
 import type { Dimension, FormatKey, StatColumn } from '@/lib/data/types'
 import { fmtDate } from '@/lib/format'
-import { flagEmoji } from '../shared/geo'
 import { isDimension } from './columns'
 import type { StatsLabels } from './useStatsLabels'
 import styles from './StatsTable.module.css'
@@ -46,8 +45,8 @@ export function StatsTable({ columns, rows, total, labels, loading, empty }: Sta
       case 'geo':
         return (
           <span className={styles.geo}>
-            <span className={styles.flag} aria-hidden="true">
-              {flagEmoji(String(v))}
+            <span className={styles.code} aria-hidden="true">
+              {String(v).toUpperCase()}
             </span>
             {labels.countryName(String(v))}
           </span>

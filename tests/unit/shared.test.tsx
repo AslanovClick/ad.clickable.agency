@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest'
 import { screen } from '@testing-library/react'
 import { TrafficChooser } from '@/features/campaigns/TrafficChooser'
 import { parseId } from '@/features/shared/parseId'
-import { flagEmoji, regionKey } from '@/features/shared/geo'
+import { regionKey } from '@/features/shared/geo'
 import { msg, renderWithProviders } from './helpers/render'
 import { resetNav, setNav } from './helpers/nav'
 import { resetStore } from './helpers/store'
@@ -23,8 +23,6 @@ describe('shared helpers', () => {
   })
 
   test('geo helpers', () => {
-    expect(flagEmoji('UA')).toBe('\u{1F1FA}\u{1F1E6}')
-    expect(flagEmoji('x')).toBe('')
     expect(regionKey('North America')).toBe('NorthAmerica')
   })
 })

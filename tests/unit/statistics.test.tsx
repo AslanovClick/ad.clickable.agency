@@ -84,6 +84,17 @@ describe('statistics page: grouping', () => {
     expect(rows.length).toBeGreaterThan(byDate)
   })
 
+  test('the Geo column shows an ISO code chip before the country name, no flag emoji', async () => {
+    await pageReady('mobile-banner', '?cols=geo,costs')
+    const table = screen.getByRole('table')
+    const germanyCell = within(table)
+      .getAllByRole('cell')
+      .find((c) => c.textContent === 'DEGermany')
+    expect(germanyCell).toBeDefined()
+    expect(within(germanyCell!).getByText('DE')).toHaveAttribute('aria-hidden', 'true')
+    expect(table.textContent).not.toMatch(/[\u{1F1E6}-\u{1F1FF}]/u)
+  })
+
   test('the last checked metric cannot be unchecked', async () => {
     const user = userEvent.setup()
     await pageReady('summary', '?cols=date,costs')
