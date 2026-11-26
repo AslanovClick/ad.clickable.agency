@@ -202,7 +202,81 @@
     }
   },
   "dashboard": {
-    "title": "Account overview"
+    "title": "Account overview",
+    "greeting": {
+      "morning": "Good morning, {name}",
+      "afternoon": "Good afternoon, {name}",
+      "evening": "Good evening, {name}"
+    },
+    "subtitle": "Your account at a glance · {date}",
+    "actions": {
+      "label": "Quick actions",
+      "newCampaign": "New campaign",
+      "newAdBlock": "New ad block",
+      "chooseFormat": "Choose a format"
+    },
+    "period": {
+      "label": "Period",
+      "title": "Performance",
+      "days": "{count} days",
+      "compare": "Last {count} days · compared with {from} – {to}"
+    },
+    "kpi": {
+      "label": "Key figures",
+      "spent": "Spent",
+      "shows": "Shows",
+      "clicks": "Clicks",
+      "ctr": "CTR",
+      "leads": "Leads",
+      "ecpa": "eCPA",
+      "displayNote": "display formats",
+      "ecpaNote": "cost per lead"
+    },
+    "chart": {
+      "title": "Spend and clicks",
+      "description": "By day, last {count} days",
+      "spent": "Spent",
+      "clicks": "Clicks"
+    },
+    "runway": {
+      "title": "Balance",
+      "lessThanDay": "Enough for less than a day at current spend",
+      "enough": "Enough for ~{count, plural, one {# day} other {# days}} at current spend",
+      "noSpend": "No spend in the last 7 days",
+      "avg": "{amount} a day on average over the last 7 days",
+      "soon": "Top up soon to keep your campaigns running.",
+      "history": "Balance and payments"
+    },
+    "split": {
+      "title": "Spend by format",
+      "description": "Last {count} days",
+      "total": "Total spend",
+      "chart": "Spend by format chart"
+    },
+    "top": {
+      "campaigns": "Top campaigns",
+      "adBlocks": "Top ad blocks",
+      "description": "By spend, last {count} days",
+      "allCampaigns": "All campaigns",
+      "statistics": "Statistics",
+      "empty": "No spend in this period",
+      "share": "{value} of the leader"
+    },
+    "messages": {
+      "title": "Recent messages",
+      "all": "All messages",
+      "unread": "{count} unread",
+      "unreadMark": "Unread",
+      "empty": "No messages yet",
+      "today": "Today"
+    },
+    "tip": {
+      "eyebrow": "Tip",
+      "title": "Turn off your ad blocker",
+      "text": "Ad blockers can hide ad previews and parts of this cabinet. Add ad.clickable.agency to your blocker’s allow list so everything works as expected.",
+      "dismiss": "Got it",
+      "close": "Dismiss the tip"
+    }
   },
   "campaigns": {
     "title": "Your campaigns",

@@ -1,7 +1,10 @@
 import {
+  addDays,
+  differenceInCalendarDays,
   endOfMonth,
   endOfWeek,
   format,
+  parseISO,
   startOfMonth,
   startOfWeek,
   subDays,
@@ -52,4 +55,19 @@ export function presetRange(
       return { from: toIsoDate(startOfMonth(ref)), to: toIsoDate(endOfMonth(ref)) }
     }
   }
+}
+
+/** Equal-length period right before `period` (for KPI deltas). */
+export function previousRange(period: { from: string; to: string }): { from: string; to: string } {
+  const from = parseISO(period.from)
+  const len = differenceInCalendarDays(parseISO(period.to), from) + 1
+  return { from: toIsoDate(subDays(from, len)), to: toIsoDate(subDays(from, 1)) }
+}
+
+/** Every day of the range, inclusive (chart x axis). */
+export function daysOf(period: { from: string; to: string }): string[] {
+  const out: string[] = []
+  const end = parseISO(period.to)
+  for (let d = parseISO(period.from); d <= end && out.length < 3700; d = addDays(d, 1)) out.push(toIsoDate(d))
+  return out
 }

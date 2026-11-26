@@ -21,33 +21,3 @@
     height: 220px;
   }
 }
-
-/* Tooltip */
-.tooltip {
-  min-width: 150px;
-  padding: 0.625rem 0.75rem;
-  border-radius: 12px;
-  background: var(--color-text);
-  color: var(--color-bg);
-  box-shadow: var(--shadow-sm);
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.tooltipDate {
-  margin: 0 0 0.25rem;
-  color: rgba(255, 255, 255, 0.64);
-  font-size: 0.75rem;
-}
-
-.tooltipRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin: 0;
-}
-
-.tooltipValue {
-  font-weight: 600;
-}

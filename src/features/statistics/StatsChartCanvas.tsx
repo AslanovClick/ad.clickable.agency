@@ -7,28 +7,8 @@ import type { StatRow } from '@/lib/data/stats'
 import { fmtDate } from '@/lib/format'
 import type { ChartMetric } from './StatsChart'
 import type { StatsLabels } from './useStatsLabels'
-import styles from './StatsChart.module.css'
-
-interface Tokens {
-  accent: string
-  ink: string
-  line: string
-  faint: string
-}
-
-/** Reads the colour tokens once (SVG attributes cannot use CSS variables reliably). */
-function readTokens(): Tokens {
-  const fallback = { accent: '#ff1923', ink: '#0a0a0a', line: 'rgba(10,10,10,.10)', faint: 'rgba(10,10,10,.38)' }
-  if (typeof window === 'undefined') return fallback
-  const cs = getComputedStyle(document.documentElement)
-  const v = (name: string, fb: string) => cs.getPropertyValue(name).trim() || fb
-  return {
-    accent: v('--color-accent', fallback.accent),
-    ink: v('--color-text', fallback.ink),
-    line: v('--color-line', fallback.line),
-    faint: v('--color-text-faint', fallback.faint),
-  }
-}
+import { axisWidth, compactFormat, readChartTokens, tickDateFormat } from '../shared/chart'
+import styles from '../shared/ChartTooltip.module.css'
 
 interface Point {
   date: string
@@ -63,24 +43,17 @@ export interface StatsChartCanvasProps {
 }
 
 export default function StatsChartCanvas({ series, metric, labels }: StatsChartCanvasProps) {
-  const [tokens] = useState(readTokens)
+  const [tokens] = useState(readChartTokens)
   const gradientId = `stats-fill-${useId().replace(/:/g, '')}`
   const color = metric === 'costs' ? tokens.accent : tokens.ink
-  const tag = labels.locale === 'uk' ? 'uk-UA' : 'en-US'
 
   const data = useMemo<Point[]>(
     () => series.map((r) => ({ date: String(r.key.date), value: r[metric] })),
     [series, metric],
   )
 
-  const tickDate = useMemo(() => new Intl.DateTimeFormat(tag, { day: 'numeric', month: 'short' }), [tag])
-  const compact = useMemo(
-    () =>
-      metric === 'costs'
-        ? new Intl.NumberFormat(tag, { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', notation: 'compact', maximumFractionDigits: 1 })
-        : new Intl.NumberFormat(tag, { notation: 'compact', maximumFractionDigits: 1 }),
-    [tag, metric],
-  )
+  const tickDate = useMemo(() => tickDateFormat(labels.locale), [labels.locale])
+  const compact = useMemo(() => compactFormat(labels.locale, metric === 'costs'), [labels.locale, metric])
 
   const fewPoints = data.length <= 2
   const axisTick = { fill: tokens.faint, fontSize: 12 }
@@ -105,7 +78,7 @@ export default function StatsChartCanvas({ series, metric, labels }: StatsChartC
           tickFormatter={(d: string) => tickDate.format(parseISO(d))}
         />
         <YAxis
-          width={labels.locale === 'uk' ? 78 : 56}
+          width={axisWidth(labels.locale)}
           tickLine={false}
           axisLine={false}
           tick={axisTick}

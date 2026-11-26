@@ -1,0 +1,47 @@
+/* Dark chart tooltip shared by the statistics and dashboard charts. */
+.tooltip {
+  min-width: 150px;
+  padding: 0.625rem 0.75rem;
+  border-radius: 12px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tooltipDate {
+  margin: 0 0 0.25rem;
+  color: rgba(255, 255, 255, 0.64);
+  font-size: 0.75rem;
+}
+
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+}
+
+.tooltipValue {
+  font-weight: 600;
+}
+
+.tooltipKey {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.tooltipSwatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tooltipRow + .tooltipRow {
+  margin-top: 0.25rem;
+}

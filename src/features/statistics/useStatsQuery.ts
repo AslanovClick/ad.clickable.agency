@@ -2,13 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { addDays, differenceInCalendarDays, isValid, parseISO, subDays } from 'date-fns'
+import { isValid, parseISO } from 'date-fns'
 import { RANGE_PRESETS, type DateRangeValue, type RangePreset } from '@/components/ui'
 import { REGIONS } from '@/lib/data/reference'
 import { aggregate, totals, type StatQuery, type StatRow } from '@/lib/data/stats'
 import { getToday, useDemoHydrated, useFacts } from '@/lib/data/store'
 import type { Dimension, Region, StatColumn } from '@/lib/data/types'
-import { presetRange, toIsoDate } from '@/lib/period'
+import { daysOf, presetRange, previousRange } from '@/lib/period'
 import { defaultColumns, displayColumns, isDimension, isMetric, orderColumns, type StatsType } from './columns'
 
 export interface StatsFilterValue {
@@ -105,20 +105,7 @@ export function buildStatsQueryString(type: StatsType, s: StatsState): string {
   return parts.map(([k, v]) => `${k}=${encode(v)}`).join('&')
 }
 
-/** Equal-length period right before `period` (for KPI deltas). */
-export function previousRange(period: { from: string; to: string }): { from: string; to: string } {
-  const from = parseISO(period.from)
-  const len = differenceInCalendarDays(parseISO(period.to), from) + 1
-  return { from: toIsoDate(subDays(from, len)), to: toIsoDate(subDays(from, 1)) }
-}
-
-/** Every day of the range, inclusive (chart x axis). */
-export function daysOf(period: { from: string; to: string }): string[] {
-  const out: string[] = []
-  const end = parseISO(period.to)
-  for (let d = parseISO(period.from); d <= end && out.length < 3700; d = addDays(d, 1)) out.push(toIsoDate(d))
-  return out
-}
+export { previousRange, daysOf } from '@/lib/period'
 
 function filtersKey(f: StatsFilterValue): string {
   return [f.campaignIds.join(','), f.adBlockIds.join(','), f.places.join(','), f.regions.join(',')].join('|')
