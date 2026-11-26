@@ -303,7 +303,12 @@ export function MultiSelect<T extends string | number>({
             data-side={side}
             className={styles.list}
             style={style}
-            onMouseDown={(e) => e.preventDefault()}
+            onMouseDown={(e) => {
+              // The list is portal'd but still bubbles through React to the control, whose
+              // mousedown handler would close it before the option's click fires.
+              e.preventDefault()
+              e.stopPropagation()
+            }}
           >
             {filtered.length === 0 && <li className={styles.empty}>{t('noResults')}</li>}
             {filtered.map((o, i) => {

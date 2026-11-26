@@ -46,8 +46,12 @@ export const RANGE_PRESETS: readonly RangePreset[] = [
 ]
 
 export interface DateRangePickerProps {
-  value: DateRangeValue
+  /** `null` = no range chosen (only meaningful together with `clearLabel`). */
+  value: DateRangeValue | null
   onChange: (value: DateRangeValue) => void
+  /** Optional "no filter" option (e.g. "All time"): shown as the first preset and as the trigger text while `value` is null. */
+  clearLabel?: string
+  onClear?: () => void
   /** "Today" for presets and the calendar (pass getToday() from the store). */
   today: Date
   /** Presets shown on the left (default all, in period.ts order). */
@@ -80,8 +84,10 @@ function maxIso(a: string, b: string) {
  * click before the first swaps them) confirmed with Apply. Weeks start on Monday.
  */
 export function DateRangePicker({
-  value,
+  value: valueProp,
   onChange,
+  clearLabel,
+  onClear,
   today,
   presets = RANGE_PRESETS,
   allowFuture = false,
@@ -94,6 +100,8 @@ export function DateRangePicker({
   const t = useTranslations('common')
   const locale = (useLocale() === 'uk' ? 'uk' : 'en') as Locale
   const tag = INTL_TAG[locale]
+  const value: DateRangeValue = valueProp ?? { ...presetRange('last30', today), preset: 'custom' }
+  const isCleared = valueProp === null
   const todayIso = toIsoDate(today)
   const uid = useId()
   const dialogId = `${uid}-dialog`
@@ -212,7 +220,7 @@ export function DateRangePicker({
     if (anchor !== null) setHover(iso)
   }
 
-  const activePreset: PeriodPreset = touched ? 'custom' : value.preset
+  const activePreset: PeriodPreset | null = touched ? 'custom' : isCleared ? null : value.preset
   const rangeText =
     value.from === value.to
       ? fmtDate(value.from, locale)
@@ -331,12 +339,16 @@ export function DateRangePicker({
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? dialogId : undefined}
-        aria-label={ariaLabel ? `${ariaLabel}: ${rangeText}` : undefined}
+        aria-label={ariaLabel ? `${ariaLabel}: ${isCleared && clearLabel ? clearLabel : rangeText}` : undefined}
         disabled={disabled}
         onClick={() => (open ? close() : openPicker())}
       >
         <CalendarDays className={styles.triggerIcon} aria-hidden="true" />
-        {value.preset !== 'custom' ? (
+        {isCleared && clearLabel ? (
+          <span className={styles.triggerText}>
+            <span className={styles.triggerPreset}>{clearLabel}</span>
+          </span>
+        ) : value.preset !== 'custom' ? (
           <span className={styles.triggerText}>
             <span className={styles.triggerPreset}>{t(`period.${value.preset}`)}</span>
             <span className={styles.triggerRange}>{rangeText}</span>
@@ -363,6 +375,21 @@ export function DateRangePicker({
           >
             <div className={styles.body}>
               <ul className={styles.presets}>
+                {clearLabel && onClear && (
+                  <li>
+                    <button
+                      type="button"
+                      className={cx(styles.preset, isCleared && !touched && styles.presetActive)}
+                      aria-pressed={isCleared && !touched}
+                      onClick={() => {
+                        onClear()
+                        close()
+                      }}
+                    >
+                      {clearLabel}
+                    </button>
+                  </li>
+                )}
                 {presets.map((p) => (
                   <li key={p}>
                     <button

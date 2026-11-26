@@ -204,9 +204,98 @@
   "dashboard": {
     "title": "Account overview"
   },
-  "campaigns": {},
+  "campaigns": {
+    "title": "Your campaigns",
+    "add": "Add campaign",
+    "addEyebrow": "New campaign",
+    "addTitle": "Add campaign",
+    "editTitle": "Edit campaign",
+    "filters": {
+      "label": "Filters",
+      "created": "Created",
+      "allTime": "All time",
+      "campaign": "Campaign",
+      "campaignPlaceholder": "All campaigns",
+      "status": "Status",
+      "statusPlaceholder": "All statuses"
+    },
+    "columns": {
+      "id": "ID",
+      "createdAt": "Created at",
+      "title": "Title",
+      "status": "Status",
+      "spent": "Spent (30d)",
+      "clicks": "Clicks (30d)",
+      "action": "Action"
+    },
+    "adBlocksCount": "{count, plural, one {# ad block} other {# ad blocks}}",
+    "pauseReason": {
+      "DAILY_LIMIT": "Paused: daily limit reached",
+      "BALANCE": "Paused: insufficient balance"
+    },
+    "actions": {
+      "menu": "Actions for {title}",
+      "edit": "Edit",
+      "statistics": "Statistics",
+      "copy": "Copy",
+      "addAdBlock": "Add ad block",
+      "disable": "Disable",
+      "enable": "Enable",
+      "delete": "Delete"
+    },
+    "delete": {
+      "title": "Delete campaign?",
+      "text": "{count, plural, =0 {Campaign “{title}” will be deleted. This cannot be undone.} one {Campaign “{title}” and its # ad block will be deleted. This cannot be undone.} other {Campaign “{title}” and its # ad blocks will be deleted. This cannot be undone.}}",
+      "confirm": "Delete campaign"
+    },
+    "toast": {
+      "created": "Campaign created",
+      "saved": "Campaign saved",
+      "copied": "Campaign copied",
+      "disabled": "Campaign disabled",
+      "enabled": "Campaign enabled",
+      "deleted": "Campaign deleted"
+    },
+    "empty": {
+      "title": "No campaigns yet",
+      "text": "Create your first campaign, then add ad blocks to it."
+    },
+    "emptyFiltered": {
+      "title": "Nothing found",
+      "text": "No campaigns match the selected filters."
+    },
+    "notFound": "Campaign not found",
+    "notFoundText": "It may have been deleted. Go back to the campaign list.",
+    "traffic": {
+      "title": "Choose advertise place type",
+      "lead": "Pick the format of the new ad block in “{campaign}”.",
+      "choose": "Choose",
+      "formats": {
+        "mobile-banner": "Sticker banners for phones and tablets. You pay per 1,000 shows (CPM).",
+        "clickunder": "Click-under traffic on all device types. You pay per click or per action (CPA)."
+      }
+    }
+  },
   "adblocks": {},
-  "form": {},
+  "form": {
+    "basics": "Basics",
+    "title": "Title",
+    "titlePlaceholder": "For example, Spring promo — DE",
+    "limits": "Limits",
+    "limitsDescription": "The campaign stops when a limit is reached.",
+    "zeroUnlimited": "0 means no limit",
+    "limitType": "Limit type",
+    "tabs": {
+      "clicks": "Clicks",
+      "shows": "Shows",
+      "budget": "Budget"
+    },
+    "daily": "Daily",
+    "total": "Total",
+    "currency": "USD",
+    "createCampaign": "Create campaign",
+    "saveCampaign": "Save changes"
+  },
   "promo": {},
   "generalSettings": {},
   "statistics": {},
