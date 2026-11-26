@@ -719,7 +719,103 @@
       "urlUpdated": "Click URL оновлено: {count, plural, one {# рекламний блок} few {# рекламні блоки} many {# рекламних блоків} other {# рекламного блоку}}"
     }
   },
-  "statistics": {},
+  "statistics": {
+    "titles": {
+      "summary": "Зведений звіт",
+      "mobile-banner": "Мобільний банер",
+      "clickunder": "Clickunder",
+      "video": "Відео",
+      "brand-logo": "Бренд-логотип"
+    },
+    "description": {
+      "summary": "Витрати й результати за всіма форматами реклами.",
+      "format": "Витрати й результати ваших рекламних блоків формату «{format}»."
+    },
+    "columns": {
+      "date": "Дата",
+      "type": "Тип",
+      "format": "Формат",
+      "place": "ID майданчика",
+      "campaign": "Кампанія",
+      "adBlock": "Рекламний блок",
+      "geo": "Гео",
+      "costs": "Витрати",
+      "shows": "Покази",
+      "clicks": "Кліки",
+      "ctr": "CTR, %",
+      "cpm": "CPM",
+      "cpc": "CPC",
+      "preLeads": "Пре-ліди",
+      "leads": "Ліди"
+    },
+    "mobileFormats": {
+      "STICKER_BOTTOM": "Стікер унизу"
+    },
+    "total": "Усього",
+    "notApplicable": "Не застосовується до clickunder",
+    "toolbar": {
+      "label": "Налаштування звіту",
+      "period": "Період"
+    },
+    "filters": {
+      "button": "Фільтри",
+      "title": "Фільтри",
+      "eyebrow": "Звіт",
+      "campaign": "Кампанія",
+      "campaignPlaceholder": "Усі кампанії",
+      "adBlock": "Рекламний блок",
+      "adBlockPlaceholder": "Усі рекламні блоки",
+      "place": "ID майданчика",
+      "placePlaceholder": "наприклад, 1024, 2048",
+      "placeHint": "Кілька ID розділяйте комами.",
+      "geo": "Гео",
+      "show": "Показати",
+      "clearAll": "Очистити все",
+      "active": "Активні фільтри",
+      "reset": "Скинути фільтри",
+      "chipCampaign": "Кампанія",
+      "chipAdBlock": "Рекламний блок",
+      "chipPlace": "Майданчик",
+      "chipGeo": "Гео"
+    },
+    "columnsMenu": {
+      "button": "Колонки",
+      "groupBy": "Групувати за",
+      "metrics": "Метрики"
+    },
+    "kpi": {
+      "label": "Ключові показники",
+      "vs": "було {value}",
+      "noPrev": "Раніше даних не було",
+      "prevPeriod": "Зміни порівняно з {from} – {to}",
+      "showsNote": "без clickunder",
+      "up": "Зростання {value}",
+      "down": "Падіння {value}",
+      "flat": "Без змін"
+    },
+    "chart": {
+      "title": "Динаміка по днях",
+      "metric": "Метрика графіка",
+      "description": "{metric} по днях за обраний період"
+    },
+    "table": {
+      "label": "Звіт статистики"
+    },
+    "export": {
+      "button": "Експорт",
+      "csv": "CSV",
+      "html": "HTML",
+      "text": "Текст",
+      "pdf": "PDF",
+      "xls": "Excel 95+",
+      "xlsx": "Excel 2007+"
+    },
+    "empty": {
+      "title": "Немає даних за цей період",
+      "text": "Оберіть інший період або очистьте фільтри.",
+      "reset": "Скинути фільтри"
+    }
+  },
   "messages": {},
   "balance": {},
   "profile": {},
@@ -739,7 +835,8 @@
   },
   "empty": {},
   "toast": {
-    "welcome": "Вітаємо в Clickable! Ваш акаунт готовий."
+    "welcome": "Вітаємо в Clickable! Ваш акаунт готовий.",
+    "fullVersionOnly": "Доступно в повній версії"
   },
   "validation": {
     "required": "Обов’язкове поле",

@@ -1,0 +1,65 @@
+.table {
+  margin-bottom: 0.5rem;
+}
+
+.muted {
+  color: var(--color-text-faint);
+}
+
+.date {
+  white-space: nowrap;
+}
+
+.type,
+.geo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.flag {
+  font-family: 'Twemoji Country Flags', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.entity {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.375rem;
+  max-width: 280px;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.id,
+.place {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.id {
+  flex: 0 0 auto;
+  font-size: 0.8125rem;
+}
+
+.costs {
+  font-weight: 600;
+}
+
+.totalLabel {
+  font-weight: 600;
+}
