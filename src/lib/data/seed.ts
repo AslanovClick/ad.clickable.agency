@@ -377,9 +377,11 @@ function buildMessages(today: Date): Message[] {
 
 // ---------- payments ----------
 
-const PAYMENT_DAYS_AGO = [104, 88, 72, 56, 41, 27, 13, 6]
-// Share of the total top-ups for payments 1-7; payment 8 takes the remainder.
-const PAYMENT_SHARES = [0.2, 0.14, 0.12, 0.12, 0.11, 0.1, 0.08]
+// The last payment is 6 days ago (never today); the first predates all spending.
+const PAYMENT_DAYS_AGO = [104, 76, 58, 43, 30, 19, 11, 6]
+const MAX_DAYS_AGO = 120
+// End-of-day running balance never drops below this (ads stop at $0 in a real network).
+const MIN_BALANCE = 300
 
 export function createSeedState(today: Date): DemoState {
   const campaigns: Campaign[] = CAMPAIGN_SPECS.map((spec, i) => {
@@ -399,26 +401,48 @@ export function createSeedState(today: Date): DemoState {
   // Spent is computed from the generated facts. Every payment is a multiple of
   // 500; the total is the multiple of 500 closest to spent + 4800, so
   // balance = paid - spent lands within 250 of 4800 (exact to the cent).
+  // Payments 1..n-1 are sized to keep the end-of-day running balance >= MIN_BALANCE
+  // until the next top-up; the last payment takes the remainder of the total.
   const facts = generateFacts({ campaigns, adBlocks }, today)
-  const spentUpTo = (to: string) =>
-    totals(aggregate(facts, { from: '2000-01-01', to, groupBy: [] })).costs
-  const spent = spentUpTo('2100-01-01')
+  const dailyCosts = new Map(
+    aggregate(facts, { from: '2000-01-01', to: '2100-01-01', groupBy: ['date'] }).map(
+      (row) => [row.key.date as string, row.costs] as const,
+    ),
+  )
+  // cumSpent[k] = money spent up to the end of the day `k` days ago.
+  const cumSpent: number[] = []
+  let running = 0
+  for (let k = MAX_DAYS_AGO; k >= 0; k--) {
+    running += dailyCosts.get(format(subDays(today, k), 'yyyy-MM-dd')) ?? 0
+    cumSpent[k] = running
+  }
+  const spent = round2(running)
   const paidTotal = Math.round((spent + TARGET_BALANCE) / 500) * 500
 
-  const amounts = PAYMENT_SHARES.map((share) => Math.max(500, Math.floor((paidTotal * share) / 500) * 500))
-  amounts.push(paidTotal - amounts.reduce((a, b) => a + b, 0))
+  const amounts: number[] = []
+  let paid = 0
+  for (let i = 0; i < PAYMENT_DAYS_AGO.length - 1; i++) {
+    let need = 0
+    for (let k = PAYMENT_DAYS_AGO[i]; k > PAYMENT_DAYS_AGO[i + 1]; k--) {
+      need = Math.max(need, cumSpent[k] + MIN_BALANCE - paid)
+    }
+    const amount = Math.max(500, Math.ceil(need / 500) * 500)
+    amounts.push(amount)
+    paid += amount
+  }
+  amounts.push(paidTotal - paid)
 
   let paidSoFar = 0
   const payments: Payment[] = amounts.map((amount, i) => {
-    const createdAt = subDays(today, PAYMENT_DAYS_AGO[i])
+    const daysAgo = PAYMENT_DAYS_AGO[i]
     paidSoFar += amount
     return {
       id: i + 1,
-      createdAt: createdAt.toISOString(),
+      createdAt: subDays(today, daysAgo).toISOString(),
       type: 'Wire (USD)',
       amount,
       status: 'PAID',
-      balanceAfter: round2(paidSoFar - spentUpTo(format(createdAt, 'yyyy-MM-dd'))),
+      balanceAfter: round2(paidSoFar - cumSpent[daysAgo]),
     }
   })
 
