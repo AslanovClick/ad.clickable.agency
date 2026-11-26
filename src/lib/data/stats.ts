@@ -59,7 +59,7 @@ export function placesFor(adBlockId: number): number[] {
   return [...places]
 }
 
-// For clickunder the range is the number of clicks (shows = clicks).
+// For clickunder the range is the number of clicks (clickunder has no shows).
 const VOLUME_RANGE: Record<FormatKey, [number, number]> = {
   'mobile-banner': [2000, 20000],
   video: [1000, 8000],
@@ -67,11 +67,11 @@ const VOLUME_RANGE: Record<FormatKey, [number, number]> = {
   clickunder: [300, 3000],
 }
 
-const CTR_RANGE: Record<FormatKey, [number, number]> = {
+// Clickunder has no CTR range: it has no shows, so its CTR draw below is burned.
+const CTR_RANGE: Record<Exclude<FormatKey, 'clickunder'>, [number, number]> = {
   'mobile-banner': [0.3, 1.5],
   video: [0.5, 2.5],
   'brand-logo': [0.2, 0.8],
-  clickunder: [100, 100],
 }
 
 function factsForBlock(block: AdBlock, today: Date): StatFact[] {
@@ -86,7 +86,7 @@ function factsForBlock(block: AdBlock, today: Date): StatFact[] {
   const formatLabel =
     block.format === 'mobile-banner' ? (block.mobileFormat ?? 'STICKER_BOTTOM') : ''
   const [volMin, volMax] = VOLUME_RANGE[block.format]
-  const [ctrMin, ctrMax] = CTR_RANGE[block.format]
+  const ctrRange = block.format === 'clickunder' ? null : CTR_RANGE[block.format]
   const out: StatFact[] = []
 
   for (let daysAgo = FACT_DAYS - 1; daysAgo >= emptyTail; daysAgo--) {
@@ -101,7 +101,10 @@ function factsForBlock(block: AdBlock, today: Date): StatFact[] {
     for (let k = 0; k < n; k++) {
       const combo = combos[idx[k]]
       const volume = randInt(rng, volMin, volMax)
-      const ctr = randFloat(rng, ctrMin, ctrMax)
+      // Always consume one draw here (burned for clickunder) so other blocks'
+      // data and the stream order stay stable.
+      const ctrDraw = rng()
+      const ctr = ctrRange ? ctrRange[0] + ctrDraw * (ctrRange[1] - ctrRange[0]) : 0
       const preRate = randFloat(rng, 0.02, 0.08)
       const leadRate = randFloat(rng, 0.1, 0.35)
       if (date < createdDate) continue
@@ -109,8 +112,9 @@ function factsForBlock(block: AdBlock, today: Date): StatFact[] {
       let shows: number
       let clicks: number
       if (block.format === 'clickunder') {
+        // The original cabinet shows no Shows/CTR/CPM for clickunder.
         clicks = volume
-        shows = volume
+        shows = 0
       } else {
         shows = volume
         clicks = Math.round((shows * ctr) / 100)
