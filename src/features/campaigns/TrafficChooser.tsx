@@ -10,7 +10,9 @@ import { buttonClassName } from '@/components/ui'
 import { FORMATS, FORMAT_KEYS } from '@/lib/data/formats'
 import { useDemo, useDemoHydrated } from '@/lib/data/store'
 import type { FormatKey } from '@/lib/data/types'
-import { CampaignFormSkeleton, CampaignNotFound, parseId } from './CampaignForm'
+import { FormSkeleton } from '../shared/FormSkeleton'
+import { parseId } from '../shared/parseId'
+import { CampaignNotFound } from './CampaignForm'
 import styles from './TrafficChooser.module.css'
 
 const ICONS: Partial<Record<FormatKey, typeof Smartphone>> = {
@@ -29,7 +31,7 @@ export function TrafficChooser() {
   const id = parseId(params.get('id'))
   const campaign = useDemo((s) => (id === null ? undefined : s.campaigns.find((c) => c.id === id)))
 
-  if (!hydrated) return <CampaignFormSkeleton />
+  if (!hydrated) return <FormSkeleton />
   if (!campaign) return <CampaignNotFound title={t('traffic.title')} />
 
   return (

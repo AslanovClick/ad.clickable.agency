@@ -1,0 +1,41 @@
+.single {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 880px;
+}
+
+.splitWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr) 300px;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.nav {
+  gap: 0.5rem;
+}
+
+@media (max-width: 1279px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nav,
+  .aside {
+    display: none;
+  }
+}

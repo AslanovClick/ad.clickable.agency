@@ -3,25 +3,19 @@
 import { useState, type FormEvent } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { SearchX } from 'lucide-react'
 import { Link, useRouter } from '@/i18n/navigation'
 import { PageHeader } from '@/components/shell/PageHeader'
-import { Button, Card, EmptyState, Field, Skeleton, TextInput, buttonClassName, useToast } from '@/components/ui'
+import { Button, Card, Field, TextInput, buttonClassName, useToast } from '@/components/ui'
 import { useDemo, useDemoHydrated } from '@/lib/data/store'
-import type { Campaign, Limits } from '@/lib/data/types'
-import { parseNumber, validateNonNegative, type FieldError } from '@/lib/validation'
-import { LimitsTabs, limitsToStrings, type LimitsValue } from './LimitsTabs'
+import type { Campaign } from '@/lib/data/types'
+import type { FieldError } from '@/lib/validation'
+import { FormSkeleton } from '../shared/FormSkeleton'
+import { NotFoundCard } from '../shared/NotFoundCard'
+import { parseId } from '../shared/parseId'
+import { LimitsTabs, limitsToStrings, parseLimits, validateLimits, type LimitsValue } from './LimitsTabs'
 import styles from './CampaignForm.module.css'
 
 const LIST_HREF = '/advertiser/campaign/list/'
-const LIMIT_KEYS: (keyof Limits)[] = [
-  'dailyClicks',
-  'totalClicks',
-  'dailyShows',
-  'totalShows',
-  'dailyMoney',
-  'totalMoney',
-]
 const EMPTY_LIMITS: LimitsValue = limitsToStrings({
   dailyClicks: 0,
   totalClicks: 0,
@@ -31,41 +25,17 @@ const EMPTY_LIMITS: LimitsValue = limitsToStrings({
   totalMoney: 0,
 })
 
-/** Parses a valid id from `?id=`; anything else is null. */
-export function parseId(raw: string | null): number | null {
-  return raw !== null && /^\d{1,9}$/.test(raw) ? Number(raw) : null
-}
-
 export function CampaignNotFound({ title }: { title: string }) {
   const t = useTranslations('campaigns')
-  const tc = useTranslations('common')
   const tn = useTranslations('nav')
   return (
-    <>
-      <PageHeader eyebrow={tn('campaigns')} title={title} />
-      <Card padding="lg">
-        <EmptyState
-          icon={<SearchX />}
-          title={t('notFound')}
-          text={t('notFoundText')}
-          action={
-            <Link href={LIST_HREF} className={buttonClassName({ variant: 'dark' })}>
-              {tc('backToList')}
-            </Link>
-          }
-        />
-      </Card>
-    </>
-  )
-}
-
-function FormSkeleton() {
-  return (
-    <div className={styles.skeleton} aria-busy="true">
-      <Skeleton height={36} width="40%" radius={10} />
-      <Skeleton height={220} radius={24} />
-      <Skeleton height={280} radius={24} />
-    </div>
+    <NotFoundCard
+      eyebrow={tn('campaigns')}
+      title={title}
+      heading={t('notFound')}
+      text={t('notFoundText')}
+      backHref={LIST_HREF}
+    />
   )
 }
 
@@ -84,11 +54,7 @@ function CampaignFormView({ campaign, hydrated }: { campaign?: Campaign; hydrate
   const [limits, setLimits] = useState<LimitsValue>(campaign ? limitsToStrings(campaign.limits) : EMPTY_LIMITS)
   const [submitted, setSubmitted] = useState(false)
 
-  const limitErrors: Partial<Record<keyof Limits, FieldError>> = {}
-  for (const k of LIMIT_KEYS) {
-    const e = validateNonNegative(limits[k])
-    if (e) limitErrors[k] = e
-  }
+  const limitErrors = validateLimits(limits)
   const titleError: FieldError | null = title.trim() === '' ? 'required' : null
   const hasErrors = titleError !== null || Object.keys(limitErrors).length > 0
 
@@ -99,8 +65,7 @@ function CampaignFormView({ campaign, hydrated }: { campaign?: Campaign; hydrate
       if (titleError) document.getElementById('campaign-title')?.focus()
       return
     }
-    const parsed = {} as Limits
-    for (const k of LIMIT_KEYS) parsed[k] = parseNumber(limits[k]) ?? 0
+    const parsed = parseLimits(limits)
     if (campaign) {
       updateCampaign(campaign.id, { title: title.trim(), limits: parsed })
       toast.show({ kind: 'success', text: t('toast.saved') })
@@ -175,4 +140,4 @@ function CampaignEditInner() {
   return <CampaignFormView key={campaign.id} campaign={campaign} hydrated />
 }
 
-export { CampaignEditInner as CampaignEditPage, FormSkeleton as CampaignFormSkeleton }
+export { CampaignEditInner as CampaignEditPage }

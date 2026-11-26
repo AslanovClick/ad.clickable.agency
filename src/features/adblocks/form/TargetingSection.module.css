@@ -1,0 +1,124 @@
+.devices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 0.625rem;
+}
+
+.device {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.625rem;
+  min-height: 84px;
+  padding: 0.875rem 0.875rem 0.75rem;
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.device:hover {
+  border-color: rgba(10, 10, 10, 0.24);
+  color: var(--color-text);
+}
+
+.deviceOn {
+  border-color: var(--color-text);
+  background: var(--color-bg-subtle);
+  color: var(--color-text);
+}
+
+.deviceOn:hover {
+  border-color: var(--color-text);
+}
+
+.device:has(.deviceInput:focus-visible) {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.deviceDisabled,
+.deviceDisabled:hover {
+  cursor: not-allowed;
+  border-color: var(--color-line);
+  color: var(--color-text-faint);
+}
+
+.deviceDisabled.deviceOn {
+  background: var(--color-bg-alt);
+  color: var(--color-text-muted);
+}
+
+/* Native checkbox kept for keyboard and screen readers, visually hidden. */
+.deviceInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.deviceIcon {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.75;
+}
+
+.deviceLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.deviceCheck {
+  position: absolute;
+  top: 0.625rem;
+  right: 0.625rem;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid rgba(10, 10, 10, 0.2);
+  border-radius: 5px;
+  background: var(--color-bg);
+  color: transparent;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.deviceCheck svg {
+  width: 12px;
+  height: 12px;
+}
+
+.deviceOn .deviceCheck {
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.deviceDisabled.deviceOn .deviceCheck {
+  border-color: rgba(10, 10, 10, 0.42);
+  background: rgba(10, 10, 10, 0.42);
+}
+
+.devicesInvalid .device {
+  border-color: color-mix(in srgb, var(--color-accent) 70%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .device,
+  .deviceCheck {
+    transition: none;
+  }
+}

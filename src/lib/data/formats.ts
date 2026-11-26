@@ -109,3 +109,11 @@ export const SUMMARY_COLUMNS: StatColumn[] = [
   'preLeads',
   'leads',
 ]
+
+/** Recommended bid ranges in USD per format and work type (seed price rules). */
+export const RECOMMENDED_PRICE: Record<FormatKey, Partial<Record<WorkType, [number, number]>>> = {
+  'mobile-banner': { CPM: [0.8, 2.5] },
+  clickunder: { CPC_1000: [15, 60], CPA: [8, 40] },
+  video: { CPM: [2, 6] },
+  'brand-logo': { CPM: [1.5, 4] },
+}

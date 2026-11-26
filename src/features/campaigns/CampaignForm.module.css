@@ -14,10 +14,3 @@
   flex-wrap: wrap;
   gap: 0.75rem;
 }
-
-.skeleton {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  max-width: 880px;
-}

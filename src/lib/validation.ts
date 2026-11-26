@@ -3,6 +3,7 @@ export type FieldError =
   | 'url'
   | 'number'
   | 'min'
+  | 'integer'
   | 'dateOrder'
   | 'passwordMatch'
   | 'passwordLength'
@@ -45,6 +46,19 @@ export function validateNonNegative(raw: string): FieldError | null {
   const n = parseNumber(raw)
   if (n === null) return 'number'
   if (n < 0) return 'min'
+  return null
+}
+
+/**
+ * Whole, non-negative numbers (click and show limits). Empty is fine (means 0);
+ * '1.5' / '1,5' -> 'integer', '-1' -> 'min', 'x' -> 'number'.
+ */
+export function validateNonNegativeInteger(raw: string): FieldError | null {
+  if (raw.trim() === '') return null
+  const n = parseNumber(raw)
+  if (n === null) return 'number'
+  if (n < 0) return 'min'
+  if (!Number.isInteger(n)) return 'integer'
   return null
 }
 

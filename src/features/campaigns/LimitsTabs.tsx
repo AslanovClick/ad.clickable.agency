@@ -4,7 +4,12 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Field, NumberInput, Tabs } from '@/components/ui'
 import type { Limits } from '@/lib/data/types'
-import type { FieldError } from '@/lib/validation'
+import {
+  parseNumber,
+  validateNonNegative,
+  validateNonNegativeInteger,
+  type FieldError,
+} from '@/lib/validation'
 import styles from './LimitsTabs.module.css'
 
 export type LimitTab = 'clicks' | 'shows' | 'budget'
@@ -22,6 +27,8 @@ export interface LimitsTabsProps {
   value: LimitsValue
   onChange: (next: LimitsValue) => void
   errors?: Partial<Record<keyof Limits, FieldError>>
+  /** Read-only view: inputs disabled, tabs still switch. */
+  disabled?: boolean
 }
 
 export function limitsToStrings(l: Limits): LimitsValue {
@@ -35,6 +42,46 @@ export function limitsToStrings(l: Limits): LimitsValue {
   }
 }
 
+/** Every limit key, in display order. */
+export const LIMIT_KEYS: (keyof Limits)[] = [
+  'dailyClicks',
+  'totalClicks',
+  'dailyShows',
+  'totalShows',
+  'dailyMoney',
+  'totalMoney',
+]
+
+/**
+ * Validates the fields of the given tabs: clicks and shows must be whole,
+ * non-negative numbers ('integer' for 1.5); the budget may have cents.
+ * Empty means 0 (no limit).
+ */
+export function validateLimits(
+  value: LimitsValue,
+  tabs: LimitTab[] = ['clicks', 'shows', 'budget'],
+): Partial<Record<keyof Limits, FieldError>> {
+  const out: Partial<Record<keyof Limits, FieldError>> = {}
+  for (const tab of tabs) {
+    const check = tab === 'budget' ? validateNonNegative : validateNonNegativeInteger
+    for (const key of [FIELDS[tab].daily, FIELDS[tab].total]) {
+      const e = check(value[key])
+      if (e) out[key] = e
+    }
+  }
+  return out
+}
+
+/** Raw strings to numbers (empty or malformed = 0); budget rounded to cents. */
+export function parseLimits(value: LimitsValue): Limits {
+  const out = {} as Limits
+  for (const key of LIMIT_KEYS) {
+    const n = parseNumber(value[key]) ?? 0
+    out[key] = key === 'dailyMoney' || key === 'totalMoney' ? Math.round(n * 100) / 100 : n
+  }
+  return out
+}
+
 function tabHasError(tab: LimitTab, errors: LimitsTabsProps['errors']): boolean {
   return !!errors && (!!errors[FIELDS[tab].daily] || !!errors[FIELDS[tab].total])
 }
@@ -43,7 +90,7 @@ function tabHasError(tab: LimitTab, errors: LimitsTabsProps['errors']): boolean 
  * Limits editor: one tab per limit kind, each with a Daily and a Total field.
  * 0 (or empty) means "no limit". Budget fields are in USD.
  */
-export function LimitsTabs({ tabs, value, onChange, errors }: LimitsTabsProps) {
+export function LimitsTabs({ tabs, value, onChange, errors, disabled = false }: LimitsTabsProps) {
   const t = useTranslations('form')
   const tv = useTranslations('validation')
   const base = useId()
@@ -93,6 +140,7 @@ export function LimitsTabs({ tabs, value, onChange, errors }: LimitsTabsProps) {
             prefix={isMoney ? '$' : undefined}
             suffix={isMoney ? t('currency') : undefined}
             placeholder="0"
+            disabled={disabled}
           />
         </Field>
         <Field label={t('total')} error={errorText(fields.total)}>
@@ -103,6 +151,7 @@ export function LimitsTabs({ tabs, value, onChange, errors }: LimitsTabsProps) {
             prefix={isMoney ? '$' : undefined}
             suffix={isMoney ? t('currency') : undefined}
             placeholder="0"
+            disabled={disabled}
           />
         </Field>
       </div>

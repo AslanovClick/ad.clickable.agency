@@ -337,7 +337,9 @@
       "activated": "Ad block activated",
       "archived": "Ad block archived",
       "restored": "Ad block restored",
-      "deleted": "Ad block deleted"
+      "deleted": "Ad block deleted",
+      "sentToReview": "Sent to review",
+      "saved": "Changes saved"
     },
     "empty": {
       "title": {
@@ -351,6 +353,25 @@
     "emptyFiltered": {
       "title": "Nothing found",
       "text": "No ad blocks match the selected filters."
+    },
+    "notFound": "Ad block not found",
+    "notFoundText": "It may have been deleted, or the link is wrong.",
+    "addTitle": "New ad block",
+    "editTitle": "Edit ad block",
+    "banner": {
+      "reason": "Reason",
+      "REJECT": {
+        "title": "Rejected by moderation",
+        "text": "Fix the issue and save: the ad block will be sent to review again."
+      },
+      "ARCHIVE": {
+        "title": "This ad block is archived",
+        "text": "Archived ad blocks are read-only. Restore it from the list to make changes."
+      },
+      "REVIEW": {
+        "title": "Moderation in progress",
+        "text": "The ad block is read-only while it is on review. In the demo this takes a few seconds."
+      }
     }
   },
   "form": {
@@ -370,7 +391,149 @@
     "total": "Total",
     "currency": "USD",
     "createCampaign": "Create campaign",
-    "saveCampaign": "Save changes"
+    "saveCampaign": "Save changes",
+    "nav": {
+      "label": "Form sections",
+      "basics": "Basics",
+      "creative": "Creative",
+      "pricing": "Pricing",
+      "targeting": "Targeting",
+      "limits": "Limits",
+      "schedule": "Schedule",
+      "valid": "complete",
+      "invalid": "needs attention"
+    },
+    "sectionText": {
+      "basics": "Name the ad block, attach it to a campaign and set where clicks lead.",
+      "pricing": "Choose how you pay and set your bid.",
+      "targeting": "Who sees the ad: countries, devices, systems and site categories.",
+      "limits": "The ad block stops serving when a limit is reached.",
+      "schedule": "Hours and dates when the ad block serves."
+    },
+    "creativeText": {
+      "mobile-banner": "A sticker banner fixed at the top or bottom of the page on phones and tablets.",
+      "clickunder": "Clickunder has no creative: your landing page opens in a new tab under the publisher’s site.",
+      "video": "A video ad played before or during the publisher’s video.",
+      "brand-logo": "A short logo video shown in the corner of the player."
+    },
+    "adBlockTitlePlaceholder": "For example, Welcome bonus — DE",
+    "campaign": "Campaign",
+    "campaignPlaceholder": "Select a campaign",
+    "campaignDisabled": "{title} (disabled)",
+    "clickUrl": "Click URL",
+    "clickUrlPlaceholder": "https://example.com/landing?click_id='{click_id}'",
+    "clickUrlHelp": "Where people go after a click. Macros are replaced with real values:",
+    "clickUrlHelpLabel": "About Click URL macros",
+    "insertMacro": "Insert:",
+    "insertMacroLabel": "Insert macro {macro}",
+    "macros": {
+      "click_id": "unique click ID",
+      "place_id": "ad placement ID",
+      "geo": "visitor’s country code"
+    },
+    "workType": "Work type",
+    "workTypes": {
+      "CPM": "CPM",
+      "CPC_1000": "CPC (1000)",
+      "CPA": "CPA"
+    },
+    "workTypeHelpLabel": "About work types",
+    "workTypeHelp": {
+      "CPM": "CPM: you pay for every 1,000 impressions.",
+      "CPC_1000": "CPC (1000): you pay for every 1,000 clicks.",
+      "CPA": "CPA: you pay for each conversion (lead)."
+    },
+    "price": "Price",
+    "priceUnit": {
+      "CPM": "per 1,000 impressions",
+      "CPC_1000": "per 1,000 clicks",
+      "CPA": "per conversion"
+    },
+    "recommended": "Recommended: {from}–{to}",
+    "bid": {
+      "low": "Below the recommended range: the ad block may get little traffic.",
+      "ok": "A competitive bid for this format.",
+      "high": "Above the recommended range: you will win more auctions."
+    },
+    "geo": "Geo",
+    "geoPlaceholder": "All countries · type to search",
+    "geoHint": "Leave empty to target all countries.",
+    "browse": "Browse",
+    "geoModalTitle": "Countries by region",
+    "geoModalText": "Pick whole regions or single countries. Nothing selected means all countries.",
+    "done": "Done",
+    "regions": {
+      "Russia": "Russia",
+      "CIS": "CIS",
+      "Africa": "Africa",
+      "Asia": "Asia",
+      "Europe": "Europe",
+      "NorthAmerica": "North America",
+      "Oceania": "Oceania",
+      "SouthAmerica": "South America",
+      "Other": "Other"
+    },
+    "allCountries": "All countries",
+    "countriesCount": "{count, plural, one {# country} other {# countries}}",
+    "devices": "Device type",
+    "device": {
+      "TV": "TV",
+      "DESKTOP": "Desktop",
+      "LAPTOP": "Laptop",
+      "TABLET": "Tablet",
+      "PHONE": "Phone",
+      "CLOCK": "Smartwatch",
+      "OTHER": "Other"
+    },
+    "devicesRequired": "Select at least one device",
+    "os": "OS",
+    "browser": "Browser",
+    "listMode": {
+      "all": "All",
+      "selected": "Selected"
+    },
+    "osPlaceholder": "Search OS",
+    "browserPlaceholder": "Search browsers",
+    "listEmptyHint": "Nothing selected yet, so all are targeted.",
+    "category": "Category",
+    "categoryHint": "Leave empty to target all categories.",
+    "summary": {
+      "title": "Summary",
+      "format": "Format",
+      "campaign": "Campaign",
+      "pricing": "Pricing",
+      "geo": "Geo",
+      "devices": "Devices",
+      "os": "OS",
+      "browsers": "Browsers",
+      "category": "Category",
+      "limits": "Limits",
+      "schedule": "Schedule",
+      "notSet": "Not set",
+      "all": "All",
+      "allCategories": "All categories",
+      "selectedCount": "{count} selected",
+      "noLimits": "No limits",
+      "perDay": "{value} / day",
+      "inTotal": "{value} total",
+      "hoursPerWeek": "{count} h/week",
+      "aroundTheClock": "Around the clock",
+      "noHours": "No hours selected",
+      "from": "from {date}",
+      "until": "until {date}"
+    },
+    "save": "Save",
+    "saveHint": "New ad blocks go to moderation first.",
+    "saveHintEdit": "Saving keeps the current status.",
+    "saveHintReject": "Saving sends the ad block to review again.",
+    "readOnlyHint": "This ad block cannot be edited right now.",
+    "issues": "{count, plural, one {# section needs attention} other {# sections need attention}}",
+    "discard": {
+      "title": "Discard changes?",
+      "text": "Your changes to this ad block will be lost.",
+      "confirm": "Discard",
+      "keep": "Keep editing"
+    }
   },
   "promo": {},
   "generalSettings": {},
@@ -406,6 +569,7 @@
     "passwordMatch": "Passwords do not match",
     "passwordLength": "Use at least {min} characters",
     "email": "Enter a valid e-mail address",
-    "consent": "Accept the terms to continue"
+    "consent": "Accept the terms to continue",
+    "integer": "Enter a whole number"
   }
 }

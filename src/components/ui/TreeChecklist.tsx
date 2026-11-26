@@ -34,6 +34,8 @@ export interface TreeChecklistProps {
   maxHeight?: number | string
   /** "Select all / Clear" toolbar (default true). */
   showToolbar?: boolean
+  /** Checkboxes and toolbar disabled (groups can still be expanded and searched). */
+  disabled?: boolean
   'aria-label'?: string
   className?: string
 }
@@ -55,6 +57,7 @@ export function TreeChecklist({
   defaultExpanded = true,
   maxHeight,
   showToolbar = true,
+  disabled = false,
   'aria-label': ariaLabel,
   className,
 }: TreeChecklistProps) {
@@ -125,7 +128,7 @@ export function TreeChecklist({
                   type="button"
                   className={styles.link}
                   onClick={() => setLeaves(allLeaves, true)}
-                  disabled={selectedCount === allLeaves.length}
+                  disabled={disabled || selectedCount === allLeaves.length}
                 >
                   {t('selectAll')}
                 </button>
@@ -133,7 +136,7 @@ export function TreeChecklist({
                   type="button"
                   className={styles.link}
                   onClick={() => onChange([])}
-                  disabled={value.length === 0}
+                  disabled={disabled || value.length === 0}
                 >
                   {t('clear')}
                 </button>
@@ -175,6 +178,7 @@ export function TreeChecklist({
                     <Checkbox
                       checked={all}
                       indeterminate={some}
+                      disabled={disabled}
                       onChange={() => setLeaves(fullLeaves, !all)}
                       label={node.label}
                       className={cx(styles.checkbox, hasKids && styles.parentLabel)}
@@ -191,6 +195,7 @@ export function TreeChecklist({
                         <li key={leaf.id} className={styles.row}>
                           <Checkbox
                             checked={checked.has(leaf.id)}
+                            disabled={disabled}
                             onChange={(c) => setLeaves([leaf.id], c)}
                             label={leaf.label}
                             className={styles.checkbox}
