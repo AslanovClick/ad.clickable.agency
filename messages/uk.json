@@ -84,11 +84,11 @@
   "balance": {},
   "profile": {},
   "status": {
-    "ACTIVE": "Активна",
+    "ACTIVE": "Активно",
     "REVIEW": "На модерації",
-    "REJECT": "Відхилена",
-    "PAUSE": "На паузі",
-    "DISABLE": "Вимкнена",
+    "REJECT": "Відхилено",
+    "PAUSE": "Призупинено",
+    "DISABLE": "Вимкнено",
     "ARCHIVE": "В архіві"
   },
   "formats": {
