@@ -235,6 +235,17 @@ describe('edit form (Task 12, review focus 1)', () => {
     expect(useDemo.getState().adBlocks.find((x) => x.id === b.id)?.status).toBe('REVIEW')
   })
 
+  test('the reject reason of a seed block is translated in uk', async () => {
+    const b = useDemo.getState().adBlocks.find((x) => x.id === 20)!
+    expect(b.status).toBe('REJECT')
+    setNav(`/uk/advertiser/${b.format}/edit/`, `?id=${b.id}`)
+    renderWithProviders(<AdBlockEditPage format={b.format} />, { locale: 'uk' })
+    expect(
+      await screen.findByText(/Відео логотипа перевищує допустиму тривалість у 5 секунд\./),
+    ).toBeInTheDocument()
+    expect(screen.queryByText(new RegExp(b.rejectReason!))).not.toBeInTheDocument()
+  })
+
   test('an ARCHIVE block opens read-only without a Save button', async () => {
     const b = useDemo.getState().adBlocks.find((x) => x.status === 'ARCHIVE')!
     setNav(`/en/advertiser/${b.format}/edit/`, `?id=${b.id}`)

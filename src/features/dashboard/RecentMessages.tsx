@@ -10,6 +10,7 @@ import { Badge, Card, EmptyState, Skeleton } from '@/components/ui'
 import { cx } from '@/components/ui/internal/cx'
 import { useDemo } from '@/lib/data/store'
 import { fmtDate } from '@/lib/format'
+import { useMessageContent } from '../shared/seedText'
 import links from './links.module.css'
 import styles from './RecentMessages.module.css'
 
@@ -27,6 +28,7 @@ export function RecentMessages({ hydrated, today, className }: RecentMessagesPro
   const t = useTranslations('dashboard.messages')
   const locale = (useLocale() === 'uk' ? 'uk' : 'en') as Locale
   const messages = useDemo((s) => s.messages)
+  const contentOf = useMessageContent()
   const recent = useMemo(
     () => [...messages].sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : b.id - a.id)).slice(0, COUNT),
     [messages],
@@ -77,23 +79,26 @@ export function RecentMessages({ hydrated, today, className }: RecentMessagesPro
         <EmptyState size="sm" icon={<Inbox />} title={t('empty')} />
       ) : (
         <ul className={styles.list}>
-          {recent.map((m) => (
-            <li key={m.id}>
-              <Link href={MESSAGES_HREF} className={cx(styles.row, !m.read && styles.unread)}>
-                <span className={styles.dot} aria-hidden="true" />
-                <span className={styles.body}>
-                  <span className={styles.subject}>
-                    {!m.read && <span className={styles.srOnly}>{t('unreadMark')}: </span>}
-                    {m.title}
+          {recent.map((m) => {
+            const { title, text } = contentOf(m)
+            return (
+              <li key={m.id}>
+                <Link href={MESSAGES_HREF} className={cx(styles.row, !m.read && styles.unread)}>
+                  <span className={styles.dot} aria-hidden="true" />
+                  <span className={styles.body}>
+                    <span className={styles.subject}>
+                      {!m.read && <span className={styles.srOnly}>{t('unreadMark')}: </span>}
+                      {title}
+                    </span>
+                    <span className={styles.text}>{text}</span>
                   </span>
-                  <span className={styles.text}>{m.text}</span>
-                </span>
-                <time className={styles.date} dateTime={m.createdAt}>
-                  {when(m.createdAt)}
-                </time>
-              </Link>
-            </li>
-          ))}
+                  <time className={styles.date} dateTime={m.createdAt}>
+                    {when(m.createdAt)}
+                  </time>
+                </Link>
+              </li>
+            )
+          })}
         </ul>
       )}
     </Card>

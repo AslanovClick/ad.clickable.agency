@@ -81,7 +81,8 @@
       "thisMonth": "This month",
       "lastMonth": "Last month",
       "custom": "Custom range"
-    }
+    },
+    "copySuffix": " (copy)"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -446,6 +447,10 @@
         "title": "Moderation in progress",
         "text": "The ad block is read-only while it is on review. In the demo this takes a few seconds."
       }
+    },
+    "rejectReasons": {
+      "guaranteedWinnings": "Creative contains a guaranteed winnings claim, which is prohibited by the moderation policy.",
+      "logoDuration": "Logo video exceeds the allowed duration of {seconds, plural, one {# second} other {# seconds}}."
     }
   },
   "form": {
@@ -907,6 +912,36 @@
     "empty": {
       "title": "No messages yet",
       "text": "Notifications about moderation, limits and your balance will appear here."
+    },
+    "seedMessages": {
+      "welcome": {
+        "title": "Welcome to Clickable",
+        "text": "Your advertiser account is ready. Create a campaign and add your first ad block."
+      },
+      "approved": {
+        "title": "Ad block approved",
+        "text": "Ad block \"{block}\" has passed moderation and is now active."
+      },
+      "lowBalance": {
+        "title": "Low balance",
+        "text": "Your balance has dropped below the alert threshold of $500. Top up your account to keep campaigns running."
+      },
+      "rejectedClaim": {
+        "title": "Ad block rejected",
+        "text": "Ad block \"{block}\" was rejected: creative contains a guaranteed winnings claim."
+      },
+      "dailyLimit": {
+        "title": "Campaign limit reached",
+        "text": "Campaign \"{campaign}\" has reached its daily limit and was paused until tomorrow."
+      },
+      "rejectedDuration": {
+        "title": "Ad block rejected",
+        "text": "Ad block \"{block}\" was rejected: logo video exceeds the allowed duration."
+      },
+      "newGeo": {
+        "title": "New GEO available",
+        "text": "New traffic sources are now available in Kazakhstan, Uzbekistan and Kyrgyzstan."
+      }
     }
   },
   "balance": {

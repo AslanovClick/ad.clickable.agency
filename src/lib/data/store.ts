@@ -64,11 +64,11 @@ type PersistedState = DemoState & { seedDate: string }
 export interface DemoActions {
   createCampaign(input: Omit<Campaign, 'id' | 'createdAt' | 'status'>): number
   updateCampaign(id: number, patch: Partial<Campaign>): void
-  copyCampaign(id: number): number
+  copyCampaign(id: number, suffix?: string): number
   toggleCampaign(id: number): void
   deleteCampaign(id: number): void
   saveAdBlock(input: Omit<AdBlock, 'id' | 'createdAt' | 'status'> & { id?: number }): number
-  copyAdBlock(id: number): number
+  copyAdBlock(id: number, suffix?: string): number
   adBlockAction(id: number, a: 'pause' | 'activate' | 'archive' | 'restore'): void
   deleteAdBlock(id: number): void
   bulkUpdateClickUrl(adBlockIds: number[], url: string): number
@@ -227,15 +227,18 @@ export const useDemo = create<DemoStore>()(
           }))
         },
 
-        /** Copies only the campaign (not its ad blocks). Returns 0 if the source does not exist. */
-        copyCampaign(id) {
+        /**
+         * Copies only the campaign (not its ad blocks); `suffix` (localized by the caller) is appended
+         * to the title. Returns 0 if the source does not exist.
+         */
+        copyCampaign(id, suffix = ' (copy)') {
           const src = get().campaigns.find((c) => c.id === id)
           if (!src) return 0
           const newId = takeId()
           const copy: Campaign = {
             ...src,
             id: newId,
-            title: `${src.title} (copy)`,
+            title: `${src.title}${suffix}`,
             createdAt: nowIso(),
             status: 'ACTIVE',
             pauseReason: undefined,
@@ -279,26 +282,28 @@ export const useDemo = create<DemoStore>()(
               if (b.id !== inputId) return b
               const merged: AdBlock = { ...b, ...fields, id: b.id, createdAt: b.createdAt, status: b.status }
               if (b.status !== 'REJECT') return merged
-              const { rejectReason: _reason, ...rest } = merged
+              const { rejectReason: _reason, rejectReasonI18n: _reasonI18n, ...rest } = merged
               void _reason
+              void _reasonI18n
               return { ...rest, status: 'REVIEW', reviewUntil: Date.now() + REVIEW_MS }
             }),
           }))
           return inputId
         },
 
-        /** Copy in PAUSE with " (copy)" appended to the title. Returns 0 if the source does not exist. */
-        copyAdBlock(id) {
+        /** Copy in PAUSE with `suffix` (default " (copy)") appended to the title. Returns 0 if the source does not exist. */
+        copyAdBlock(id, suffix = ' (copy)') {
           const src = get().adBlocks.find((b) => b.id === id)
           if (!src) return 0
           const newId = takeId()
-          const { reviewUntil: _until, rejectReason: _reason, ...rest } = src
+          const { reviewUntil: _until, rejectReason: _reason, rejectReasonI18n: _reasonI18n, ...rest } = src
           void _until
           void _reason
+          void _reasonI18n
           const copy: AdBlock = {
             ...rest,
             id: newId,
-            title: `${src.title} (copy)`,
+            title: `${src.title}${suffix}`,
             createdAt: nowIso(),
             status: 'PAUSE',
           }

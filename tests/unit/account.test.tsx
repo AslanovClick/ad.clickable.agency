@@ -74,6 +74,27 @@ describe('messages', () => {
     expect(screen.getByRole('button', { name: 'Mark all as read' })).toBeDisabled()
   })
 
+  test('seed messages are translated in uk; messages without an i18n key keep their stored text', async () => {
+    const user = userEvent.setup()
+    useDemo.setState((s) => ({
+      messages: [
+        ...s.messages,
+        { id: 1001, createdAt: '2026-11-26T11:00:00.000Z', title: 'Plain title', text: 'Plain text', read: true },
+      ],
+    }))
+    renderWithProviders(<MessageList />, { locale: 'uk' })
+    expect(await screen.findByText(msg('messages.seedMessages.welcome.title', 'uk'))).toBeInTheDocument()
+    expect(screen.queryByText('Welcome to Clickable')).not.toBeInTheDocument()
+    expect(screen.getByText('Plain title')).toBeInTheDocument()
+    // params are interpolated
+    expect(screen.getByText(/Кампанія «Poker Rakeback — UA» досягла денного ліміту/)).toBeInTheDocument()
+    // the drawer shows the fallback text of a message without a key
+    await user.click(screen.getByText('Plain title'))
+    const drawer = await screen.findByRole('dialog')
+    expect(within(drawer).getByRole('heading', { name: 'Plain title' })).toBeInTheDocument()
+    expect(within(drawer).getByText('Plain text')).toBeInTheDocument()
+  })
+
   test('messages are listed newest first', async () => {
     renderWithProviders(<MessageList />)
     await screen.findByText('3 unread')

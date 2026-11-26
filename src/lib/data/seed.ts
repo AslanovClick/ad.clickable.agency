@@ -8,6 +8,7 @@ import type {
   Campaign,
   CampaignStatus,
   DemoState,
+  I18nText,
   DeviceType,
   FormatKey,
   Limits,
@@ -143,6 +144,7 @@ interface BlockSpec {
   hours?: 'always' | 'business'
   limits?: Limits
   rejectReason?: string
+  rejectReasonI18n?: I18nText
   promo: Promo | null
 }
 
@@ -268,6 +270,7 @@ const BLOCK_SPECS: BlockSpec[] = [
     format: 'video', title: 'Poker Tournament Video', campaignId: 4, status: 'REJECT',
     daysAgo: 25, workType: 'CPM', price: 2.6, geo: ['UA', 'KZ', 'BY', 'AM'], adult: true,
     rejectReason: 'Creative contains a guaranteed winnings claim, which is prohibited by the moderation policy.',
+    rejectReasonI18n: { key: 'guaranteedWinnings' },
     promo: videoPromo('poker-tournament.mp4', 25),
   },
   // 13
@@ -318,6 +321,7 @@ const BLOCK_SPECS: BlockSpec[] = [
     format: 'brand-logo', title: 'Brand Logo — EU Alt', campaignId: 7, status: 'REJECT',
     daysAgo: 8, workType: 'CPM', price: 3.0, geo: ['DE', 'FR', 'ES', 'IT', 'GB'], adult: false,
     rejectReason: 'Logo video exceeds the allowed duration of 5 seconds.',
+    rejectReasonI18n: { key: 'logoDuration', params: { seconds: 5 } },
     promo: brandPromo('Clickable Partner Brand', ['brand'], ['OTHER'], ['English'], 'logo-brand-alt'),
   },
 ]
@@ -349,6 +353,7 @@ function buildBlock(spec: BlockSpec, id: number, today: Date): AdBlock {
   }
   if (spec.format === 'mobile-banner') block.mobileFormat = 'STICKER_BOTTOM'
   if (spec.rejectReason) block.rejectReason = spec.rejectReason
+  if (spec.rejectReasonI18n) block.rejectReasonI18n = spec.rejectReasonI18n
   return block
 }
 
@@ -361,17 +366,27 @@ function buildMessages(today: Date): Message[] {
     title: string,
     text: string,
     read: boolean,
-  ): Message => ({ id, createdAt: iso(today, daysAgo), title, text, read })
+    i18n: I18nText,
+  ): Message => ({ id, createdAt: iso(today, daysAgo), title, text, read, i18n })
   return [
-    m(1, 121, 'Welcome to Clickable', 'Your advertiser account is ready. Create a campaign and add your first ad block.', true),
-    m(2, 82, 'Ad block approved', 'Ad block "Euro Odds Sticker" has passed moderation and is now active.', true),
-    m(3, 68, 'Ad block approved', 'Ad block "Crypto Bonus Sticker" has passed moderation and is now active.', true),
-    m(4, 44, 'Low balance', 'Your balance has dropped below the alert threshold of $500. Top up your account to keep campaigns running.', true),
-    m(5, 25, 'Ad block rejected', 'Ad block "Poker Tournament Video" was rejected: creative contains a guaranteed winnings claim.', true),
-    m(6, 11, 'Ad block approved', 'Ad block "Live Odds Sticker" has passed moderation and is now active.', true),
-    m(7, 0, 'Campaign limit reached', 'Campaign "Poker Rakeback — UA" has reached its daily limit and was paused until tomorrow.', false),
-    m(8, 3, 'Ad block rejected', 'Ad block "Brand Logo — EU Alt" was rejected: logo video exceeds the allowed duration.', false),
-    m(9, 1, 'New GEO available', 'New traffic sources are now available in Kazakhstan, Uzbekistan and Kyrgyzstan.', false),
+    m(1, 121, 'Welcome to Clickable', 'Your advertiser account is ready. Create a campaign and add your first ad block.', true,
+      { key: 'welcome' }),
+    m(2, 82, 'Ad block approved', 'Ad block "Euro Odds Sticker" has passed moderation and is now active.', true,
+      { key: 'approved', params: { block: 'Euro Odds Sticker' } }),
+    m(3, 68, 'Ad block approved', 'Ad block "Crypto Bonus Sticker" has passed moderation and is now active.', true,
+      { key: 'approved', params: { block: 'Crypto Bonus Sticker' } }),
+    m(4, 44, 'Low balance', 'Your balance has dropped below the alert threshold of $500. Top up your account to keep campaigns running.', true,
+      { key: 'lowBalance' }),
+    m(5, 25, 'Ad block rejected', 'Ad block "Poker Tournament Video" was rejected: creative contains a guaranteed winnings claim.', true,
+      { key: 'rejectedClaim', params: { block: 'Poker Tournament Video' } }),
+    m(6, 11, 'Ad block approved', 'Ad block "Live Odds Sticker" has passed moderation and is now active.', true,
+      { key: 'approved', params: { block: 'Live Odds Sticker' } }),
+    m(7, 0, 'Campaign limit reached', 'Campaign "Poker Rakeback — UA" has reached its daily limit and was paused until tomorrow.', false,
+      { key: 'dailyLimit', params: { campaign: 'Poker Rakeback — UA' } }),
+    m(8, 3, 'Ad block rejected', 'Ad block "Brand Logo — EU Alt" was rejected: logo video exceeds the allowed duration.', false,
+      { key: 'rejectedDuration', params: { block: 'Brand Logo — EU Alt' } }),
+    m(9, 1, 'New GEO available', 'New traffic sources are now available in Kazakhstan, Uzbekistan and Kyrgyzstan.', false,
+      { key: 'newGeo' }),
   ]
 }
 

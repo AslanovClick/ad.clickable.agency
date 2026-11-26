@@ -18,6 +18,7 @@ export interface CampaignRowActionsProps {
 /** The "Action" column: row menu plus the delete confirmation. */
 export function CampaignRowActions({ campaign, adBlockCount, onCopied }: CampaignRowActionsProps) {
   const t = useTranslations('campaigns')
+  const tc = useTranslations('common')
   const router = useRouter()
   const toast = useToast()
   const copyCampaign = useDemo((s) => s.copyCampaign)
@@ -46,7 +47,7 @@ export function CampaignRowActions({ campaign, adBlockCount, onCopied }: Campaig
       label: t('actions.copy'),
       icon: <Copy />,
       onSelect: () => {
-        const newId = copyCampaign(id)
+        const newId = copyCampaign(id, tc('copySuffix'))
         if (!newId) return
         toast.show({ kind: 'success', text: t('toast.copied') })
         onCopied?.(newId)

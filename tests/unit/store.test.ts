@@ -158,6 +158,7 @@ describe('demo store', () => {
     const after = mod.useDemo.getState().adBlocks.find((b) => b.id === id)
     expect(after?.status).toBe('REVIEW')
     expect(after?.rejectReason).toBeUndefined()
+    expect(after?.rejectReasonI18n).toBeUndefined()
   })
 
   test('saveAdBlock on a non-REJECT block keeps its status', () => {
@@ -202,6 +203,10 @@ describe('demo store', () => {
       status: 'PAUSE',
       title: expect.stringContaining('(copy)'),
     })
+    // the UI passes a localized suffix
+    const ukId = copyCampaign(1, ' (копія)')
+    const src = mod.useDemo.getState().campaigns.find((c) => c.id === 1)!
+    expect(mod.useDemo.getState().campaigns.find((c) => c.id === ukId)?.title).toBe(`${src.title} (копія)`)
     // 'restore' is not allowed for a PAUSE block: ignored
     adBlockAction(copyId, 'restore')
     expect(mod.useDemo.getState().adBlocks.find((b) => b.id === copyId)?.status).toBe('PAUSE')

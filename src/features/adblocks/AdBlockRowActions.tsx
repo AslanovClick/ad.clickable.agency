@@ -37,6 +37,7 @@ const GROUPS: AdBlockAction[][] = [
 /** The "Action" column: row menu (built from `adBlockActions(status)`) plus archive / delete confirmations. */
 export function AdBlockRowActions({ adBlock, onCopied }: AdBlockRowActionsProps) {
   const t = useTranslations('adblocks')
+  const tc = useTranslations('common')
   const router = useRouter()
   const toast = useToast()
   const copyAdBlock = useDemo((s) => s.copyAdBlock)
@@ -61,7 +62,7 @@ export function AdBlockRowActions({ adBlock, onCopied }: AdBlockRowActionsProps)
       label: t('actions.copy'),
       icon: <Copy />,
       onSelect: () => {
-        const newId = copyAdBlock(id)
+        const newId = copyAdBlock(id, tc('copySuffix'))
         if (!newId) return
         toast.show({ kind: 'success', text: t('toast.copied') })
         onCopied?.(newId)

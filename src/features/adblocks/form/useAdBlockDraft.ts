@@ -24,7 +24,15 @@ export const SECTION_IDS: SectionId[] = ['basics', 'creative', 'pricing', 'targe
 export interface AdBlockDraft
   extends Omit<
     AdBlock,
-    'id' | 'createdAt' | 'status' | 'reviewUntil' | 'rejectReason' | 'campaignId' | 'price' | 'limits'
+    | 'id'
+    | 'createdAt'
+    | 'status'
+    | 'reviewUntil'
+    | 'rejectReason'
+    | 'rejectReasonI18n'
+    | 'campaignId'
+    | 'price'
+    | 'limits'
   > {
   campaignId: number | null
   priceRaw: string
@@ -120,6 +128,7 @@ export function blockToDraft(b: AdBlock): AdBlockDraft {
     status: _status,
     reviewUntil: _reviewUntil,
     rejectReason: _rejectReason,
+    rejectReasonI18n: _rejectReasonI18n,
     price,
     limits,
     ...rest
@@ -129,6 +138,7 @@ export function blockToDraft(b: AdBlock): AdBlockDraft {
   void _status
   void _reviewUntil
   void _rejectReason
+  void _rejectReasonI18n
   return { ...rest, priceRaw: String(price), limitsRaw: limitsToStrings(limits) }
 }
 

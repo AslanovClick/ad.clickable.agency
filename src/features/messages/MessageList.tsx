@@ -10,6 +10,7 @@ import type { Locale } from '@/i18n/routing'
 import { useDemo, useDemoHydrated } from '@/lib/data/store'
 import type { Message } from '@/lib/data/types'
 import { fmtDate, fmtDateTime } from '@/lib/format'
+import { useMessageContent } from '../shared/seedText'
 import styles from './MessageList.module.css'
 
 /** Newest first; ties (same timestamp) by higher id. */
@@ -31,6 +32,7 @@ export function MessageList() {
   const messages = useDemo((s) => s.messages)
   const markMessageRead = useDemo((s) => s.markMessageRead)
   const markAllRead = useDemo((s) => s.markAllRead)
+  const contentOf = useMessageContent()
   // The id stays set while the drawer animates out, so the content does not vanish mid-close.
   const [openId, setOpenId] = useState<number | null>(null)
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -38,6 +40,7 @@ export function MessageList() {
   const rows = useMemo(() => [...messages].sort(byNewest), [messages])
   const unread = useMemo(() => messages.filter((m) => !m.read).length, [messages])
   const current = useMemo(() => messages.find((m) => m.id === openId) ?? null, [messages, openId])
+  const currentContent = current ? contentOf(current) : null
 
   const open = (m: Message) => {
     setOpenId(m.id)
@@ -62,18 +65,21 @@ export function MessageList() {
     {
       key: 'message',
       header: t('columns.message'),
-      render: (m) => (
-        <div className={cx(styles.cell, !m.read && styles.unread)}>
-          <span className={styles.dot} aria-hidden="true" />
-          <div className={styles.text}>
-            <span className={styles.title}>
-              {!m.read && <span className={styles.srOnly}>{t('unreadMark')}: </span>}
-              {m.title}
-            </span>
-            <span className={styles.preview}>{firstLine(m.text)}</span>
+      render: (m) => {
+        const { title, text } = contentOf(m)
+        return (
+          <div className={cx(styles.cell, !m.read && styles.unread)}>
+            <span className={styles.dot} aria-hidden="true" />
+            <div className={styles.text}>
+              <span className={styles.title}>
+                {!m.read && <span className={styles.srOnly}>{t('unreadMark')}: </span>}
+                {title}
+              </span>
+              <span className={styles.preview}>{firstLine(text)}</span>
+            </div>
           </div>
-        </div>
-      ),
+        )
+      },
     },
   ]
 
@@ -120,7 +126,7 @@ export function MessageList() {
         open={drawerOpen && current !== null}
         onClose={() => setDrawerOpen(false)}
         eyebrow={t('drawerEyebrow')}
-        title={current?.title}
+        title={currentContent?.title}
         aria-label={t('drawerEyebrow')}
       >
         {current && (
@@ -128,7 +134,7 @@ export function MessageList() {
             <time className={styles.fullDate} dateTime={current.createdAt}>
               {fmtDateTime(current.createdAt, locale)}
             </time>
-            <p className={styles.fullText}>{current.text}</p>
+            <p className={styles.fullText}>{currentContent?.text}</p>
             <Button variant="secondary" size="sm" onClick={() => setDrawerOpen(false)}>
               {tc('close')}
             </Button>

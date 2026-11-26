@@ -26,6 +26,7 @@ import { AdBlockFilters, EMPTY_FILTERS, matchesFilters, type AdBlockFilterValue 
 import { AdBlockRowActions } from './AdBlockRowActions'
 import { AdBlockThumb } from './AdBlockThumb'
 import { useRowFlash } from '../shared/useRowFlash'
+import { useRejectReason } from '../shared/seedText'
 import shared from '../shared/listTable.module.css'
 import styles from './AdBlockList.module.css'
 
@@ -39,6 +40,7 @@ interface Row {
 export function AdBlockList({ format }: { format: FormatKey }) {
   const t = useTranslations('adblocks')
   const tf = useTranslations('formats')
+  const rejectReasonOf = useRejectReason()
   const locale = (useLocale() === 'uk' ? 'uk' : 'en') as Locale
   const hydrated = useDemoHydrated()
   const allBlocks = useDemo((s) => s.adBlocks)
@@ -138,8 +140,9 @@ export function AdBlockList({ format }: { format: FormatKey }) {
       sortable: true,
       sortValue: (r) => r.block.status,
       render: (r) => {
-        const { status, rejectReason } = r.block
-        if (status === 'REJECT' && rejectReason) {
+        const { status } = r.block
+        const rejectReason = status === 'REJECT' ? rejectReasonOf(r.block) : undefined
+        if (rejectReason) {
           return (
             <Tooltip content={rejectReason}>
               <span className={shared.reason} tabIndex={0}>

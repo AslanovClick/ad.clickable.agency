@@ -23,6 +23,7 @@ import type { AdBlock, AdBlockStatus, FormatKey } from '@/lib/data/types'
 import { FormSkeleton } from '../../shared/FormSkeleton'
 import { NotFoundCard } from '../../shared/NotFoundCard'
 import { parseId } from '../../shared/parseId'
+import { useRejectReason } from '../../shared/seedText'
 import { BasicsSection } from './BasicsSection'
 import { CreativeSection } from './creative/CreativeSection'
 import { PreviewPanel } from './creative/PreviewPanel'
@@ -95,7 +96,9 @@ function sectionsWithErrors(errors: DraftErrors): Set<SectionId> {
 
 function StatusNotice({ block }: { block: AdBlock }) {
   const t = useTranslations('adblocks.banner')
+  const reasonOf = useRejectReason()
   const status = block.status
+  const reason = status === 'REJECT' ? reasonOf(block) : undefined
   if (status !== 'REJECT' && status !== 'ARCHIVE' && status !== 'REVIEW') return null
   const Icon = status === 'REJECT' ? Ban : status === 'ARCHIVE' ? Archive : Hourglass
   return (
@@ -105,9 +108,9 @@ function StatusNotice({ block }: { block: AdBlock }) {
       </span>
       <div className={styles.noticeText}>
         <p className={styles.noticeTitle}>{t(`${status}.title`)}</p>
-        {status === 'REJECT' && block.rejectReason && (
+        {reason && (
           <p className={styles.noticeReason}>
-            <span>{t('reason')}:</span> {block.rejectReason}
+            <span>{t('reason')}:</span> {reason}
           </p>
         )}
         <p className={styles.noticeHint}>{t(`${status}.text`)}</p>

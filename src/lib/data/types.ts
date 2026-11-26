@@ -62,6 +62,12 @@ export interface VideoPromo {
 
 export type Promo = MobilePromo | BrandLogoPromo | VideoPromo
 
+/** Translatable seed text: a message key plus ICU params. The stored plain text is the fallback. */
+export interface I18nText {
+  key: string
+  params?: Record<string, string | number>
+}
+
 export interface Campaign {
   id: number
   title: string
@@ -81,6 +87,8 @@ export interface AdBlock {
   status: AdBlockStatus
   reviewUntil?: number
   rejectReason?: string
+  /** Seed blocks: translatable reject reason (`adblocks.rejectReasons.<key>`). */
+  rejectReasonI18n?: I18nText
   mobileFormat?: 'STICKER_BOTTOM'
   promo: Promo | null
   workType: WorkType
@@ -96,6 +104,8 @@ export interface Message {
   title: string
   text: string
   read: boolean
+  /** Seed messages: translatable title/text (`messages.seedMessages.<key>.title|text`). */
+  i18n?: I18nText
 }
 
 export interface Payment {
