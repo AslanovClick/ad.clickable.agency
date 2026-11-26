@@ -406,23 +406,22 @@ export const useDemo = create<DemoStore>()(
 
 // ---------- hydration ----------
 
-let hydrationStarted = false
+let hydration: Promise<void> | null = null
 let hydrated = false
 const hydrationListeners = new Set<() => void>()
 
 /**
  * Reads localStorage into the store (once). Resolves when done; never rejects.
- * Safe to call repeatedly; only the first call does the work.
+ * Safe to call repeatedly; only the first call does the work, later calls get the same promise.
  */
 export function rehydrateDemo(): Promise<void> {
-  if (hydrationStarted) return Promise.resolve()
-  hydrationStarted = true
-  return Promise.resolve(useDemo.persist.rehydrate())
+  hydration ??= Promise.resolve(useDemo.persist.rehydrate())
     .catch(() => undefined)
     .then(() => {
       hydrated = true
       hydrationListeners.forEach((l) => l())
     })
+  return hydration
 }
 
 function subscribeHydration(listener: () => void): () => void {

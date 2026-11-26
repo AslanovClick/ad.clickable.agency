@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest'
-import { act, screen, within } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Sidebar } from '@/components/shell/Sidebar'
 import { LocaleSwitch } from '@/components/shell/LocaleSwitch'
@@ -75,10 +75,11 @@ describe('LocaleSwitch', () => {
     renderWithProviders(<LocaleSwitch />)
     await user.click(screen.getByRole('button', { name: 'EN' }))
     expect(assign).not.toHaveBeenCalled()
+    expect(useDemo.getState().profile.language).toBe('en')
     vi.unstubAllGlobals()
   })
 
-  test('review focus 5: switching language keeps path and query', async () => {
+  test('review focus 5: switching language keeps path and query and saves it to the profile', async () => {
     const user = userEvent.setup()
     const assign = vi.fn()
     vi.stubGlobal('location', {
@@ -90,7 +91,8 @@ describe('LocaleSwitch', () => {
     renderWithProviders(<LocaleSwitch />)
     const uk = screen.getByRole('button', { name: /UK|УКР|Укр/i })
     await user.click(uk)
-    expect(assign).toHaveBeenCalledWith('/uk/advertiser/campaign/edit/?id=3')
+    await waitFor(() => expect(assign).toHaveBeenCalledWith('/uk/advertiser/campaign/edit/?id=3'))
+    expect(useDemo.getState().profile.language).toBe('uk')
     vi.unstubAllGlobals()
   })
 })

@@ -253,6 +253,23 @@ describe('profile', () => {
     vi.unstubAllGlobals()
   })
 
+  test('Default language starts from the active locale, not the stored profile', async () => {
+    const user = userEvent.setup()
+    const assign = vi.fn()
+    vi.stubGlobal('location', { ...window.location, assign, pathname: '/uk/advertiser/profile/index/', search: '' })
+    setNav('/uk/advertiser/profile/index/')
+    expect(useDemo.getState().profile.language).toBe('en')
+    renderWithProviders(<ProfileForm />, { locale: 'uk' })
+    await screen.findByRole('heading', { name: msg('profile.preferences.title', 'uk') })
+    const card = within(cardOf(msg('profile.preferences.title', 'uk')))
+    expect(card.getByRole('combobox', { name: msg('profile.preferences.language', 'uk') })).toHaveValue('uk')
+    // saving without a change stays on the page and syncs the profile with the interface language
+    await user.click(card.getByRole('button', { name: msg('profile.preferences.save', 'uk') }))
+    expect(assign).not.toHaveBeenCalled()
+    expect(useDemo.getState().profile.language).toBe('uk')
+    vi.unstubAllGlobals()
+  })
+
   test('saving preferences without a language change only shows a toast', async () => {
     const user = userEvent.setup()
     const assign = vi.fn()

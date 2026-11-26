@@ -181,15 +181,17 @@ function PreferencesCard() {
   const toast = useToast()
   const profile = useDemo((s) => s.profile)
   const updateProfile = useDemo((s) => s.updateProfile)
+  // The interface language is the one actually in use, whatever the stored profile says.
+  const activeLocale = (useLocale() === 'uk' ? 'uk' : 'en') as Locale
   const [timeZone, setTimeZone] = useState(profile.timeZone)
-  const [language, setLanguage] = useState<Locale>(profile.language)
+  const [language, setLanguage] = useState<Locale>(activeLocale)
   // The zone list and its offsets are computed for today, on the client only.
   const zones = useMemo(() => buildTimeZoneOptions(getToday(), [profile.timeZone]), [profile.timeZone])
 
   const onSubmit = (ev: FormEvent) => {
     ev.preventDefault()
     if (!timeZone) return
-    const languageChanged = language !== profile.language
+    const languageChanged = language !== activeLocale
     updateProfile({ timeZone, language })
     if (languageChanged) {
       // Same page, other locale (full navigation, like the header language switch).
