@@ -59,6 +59,17 @@
   }
 }
 
+/* Tablets: the sidebar is collapsed but the finance strip, Recharge, language and profile still share one row. */
+@media (min-width: 768px) and (max-width: 899px) {
+  .topbar {
+    padding: 0 1.25rem;
+  }
+
+  .end {
+    gap: 0.75rem;
+  }
+}
+
 @media (max-width: 767px) {
   .topbar {
     height: 60px;

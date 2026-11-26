@@ -69,6 +69,12 @@
   }
 }
 
+@media (min-width: 768px) and (max-width: 899px) {
+  .cell {
+    padding: 0 0.625rem;
+  }
+}
+
 @media (max-width: 767px) {
   .secondary {
     display: none;
