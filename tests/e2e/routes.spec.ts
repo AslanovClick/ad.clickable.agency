@@ -49,6 +49,7 @@ for (const locale of ['en', 'uk'] as Locale[]) {
         expect(response?.status(), 'HTTP status').toBe(200)
         await expect(page.locator('html')).toHaveAttribute('lang', locale)
         await expect(page).toHaveTitle(/ · Clickable Ads$/)
+        await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow')
 
         if (route.startsWith('advertiser/')) await waitForHydration(page, locale)
         await page.waitForLoadState('networkidle')
@@ -75,5 +76,6 @@ test('/ redirects to the English login page', async ({ page }) => {
   const errors = watchErrors(page)
   await page.goto('/')
   await expect(page).toHaveURL(/\/en\/site\/login\/$/)
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow')
   expect(errors).toEqual([])
 })

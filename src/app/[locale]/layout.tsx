@@ -18,7 +18,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const t = await metaT(locale);
   const siteName = t('siteName');
-  return { title: { template: `%s · ${siteName}`, default: siteName } };
+  return {
+    title: { template: `%s · ${siteName}`, default: siteName },
+    // demo with test data: keep it out of search engines
+    robots: { index: false, follow: false },
+  };
 }
 
 export default async function LocaleLayout({
