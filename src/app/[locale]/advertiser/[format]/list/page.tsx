@@ -3,6 +3,9 @@ import { AdBlockList } from '@/features/adblocks/AdBlockList'
 import { FORMAT_KEYS } from '@/lib/data/formats'
 import type { FormatKey } from '@/lib/data/types'
 import { routing } from '@/i18n/routing'
+import { adBlockTitle } from '@/i18n/metadata'
+
+export const generateMetadata = adBlockTitle('list')
 
 export const dynamicParams = false
 

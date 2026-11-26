@@ -1017,5 +1017,23 @@
     "email": "Enter a valid e-mail address",
     "consent": "Accept the terms to continue",
     "integer": "Enter a whole number"
+  },
+  "meta": {
+    "siteName": "Clickable Ads",
+    "login": "Log in",
+    "signup": "Sign up",
+    "forgotPassword": "Reset password",
+    "dashboard": "Dashboard",
+    "campaigns": "Campaigns",
+    "campaignAdd": "Add campaign",
+    "campaignEdit": "Edit campaign",
+    "campaignTraffic": "New ad block",
+    "adBlockAdd": "New ad block · {format}",
+    "adBlockEdit": "Edit ad block · {format}",
+    "generalSettings": "General settings",
+    "statistics": "Statistics · {type}",
+    "messages": "Messages",
+    "balance": "Balance",
+    "profile": "Profile"
   }
 }

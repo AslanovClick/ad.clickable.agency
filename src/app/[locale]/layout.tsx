@@ -1,8 +1,10 @@
+import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
+import { metaT } from '@/i18n/metadata';
 import { involve } from '@/styles/fonts';
 import '@/styles/globals.css';
 
@@ -11,6 +13,13 @@ export function generateStaticParams() {
 }
 
 export const dynamicParams = false;
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await metaT(locale);
+  const siteName = t('siteName');
+  return { title: { template: `%s · ${siteName}`, default: siteName } };
+}
 
 export default async function LocaleLayout({
   children,

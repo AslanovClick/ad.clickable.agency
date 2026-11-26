@@ -4,6 +4,9 @@ import { StatisticsFallback, StatisticsPage } from '@/features/statistics/Statis
 import type { StatsType } from '@/features/statistics/columns'
 import { FORMAT_KEYS } from '@/lib/data/formats'
 import { routing } from '@/i18n/routing'
+import { statisticsMetadata } from '@/i18n/metadata'
+
+export const generateMetadata = statisticsMetadata
 
 export const dynamicParams = false
 

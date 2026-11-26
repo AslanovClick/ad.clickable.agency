@@ -5,6 +5,9 @@ import { FormSkeleton } from '@/features/shared/FormSkeleton'
 import { FORMAT_KEYS } from '@/lib/data/formats'
 import type { FormatKey } from '@/lib/data/types'
 import { routing } from '@/i18n/routing'
+import { adBlockTitle } from '@/i18n/metadata'
+
+export const generateMetadata = adBlockTitle('add')
 
 export const dynamicParams = false
 

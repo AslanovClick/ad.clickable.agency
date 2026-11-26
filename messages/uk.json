@@ -1017,5 +1017,23 @@
     "email": "Введіть коректну адресу e-mail",
     "consent": "Щоб продовжити, прийміть умови",
     "integer": "Введіть ціле число"
+  },
+  "meta": {
+    "siteName": "Clickable Ads",
+    "login": "Вхід",
+    "signup": "Реєстрація",
+    "forgotPassword": "Відновлення пароля",
+    "dashboard": "Головна",
+    "campaigns": "Кампанії",
+    "campaignAdd": "Нова кампанія",
+    "campaignEdit": "Редагування кампанії",
+    "campaignTraffic": "Новий рекламний блок",
+    "adBlockAdd": "Новий рекламний блок · {format}",
+    "adBlockEdit": "Редагування рекламного блока · {format}",
+    "generalSettings": "Загальні налаштування",
+    "statistics": "Статистика · {type}",
+    "messages": "Повідомлення",
+    "balance": "Баланс",
+    "profile": "Профіль"
   }
 }
