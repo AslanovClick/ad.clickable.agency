@@ -62,6 +62,33 @@ describe('createSeedState', () => {
     expect(min).toBeGreaterThanOrEqual(300)
   })
 
+  test('seed limits are never exceeded by the generated statistics', () => {
+    const s = createSeedState(today)
+    const facts = generateFacts(s, today)
+    const all = { from: '2000-01-01', to: '2100-01-01' }
+    const checks = [
+      ['campaign', s.campaigns],
+      ['adBlock', s.adBlocks],
+    ] as const
+    for (const [dim, entities] of checks) {
+      const daily = aggregate(facts, { ...all, groupBy: [dim, 'date'] })
+      const total = aggregate(facts, { ...all, groupBy: [dim] })
+      for (const e of entities) {
+        const days = daily.filter((r) => r.key[dim] === e.id)
+        const sum = total.find((r) => r.key[dim] === e.id) ?? { costs: 0, clicks: 0, shows: 0 }
+        const maxOf = (k: 'costs' | 'clicks' | 'shows') => Math.max(0, ...days.map((r) => r[k]))
+        const l = e.limits
+        const label = `${dim} ${e.id}`
+        if (l.dailyMoney) expect(maxOf('costs'), `${label} dailyMoney`).toBeLessThan(l.dailyMoney)
+        if (l.dailyClicks) expect(maxOf('clicks'), `${label} dailyClicks`).toBeLessThan(l.dailyClicks)
+        if (l.dailyShows) expect(maxOf('shows'), `${label} dailyShows`).toBeLessThan(l.dailyShows)
+        if (l.totalMoney) expect(sum.costs, `${label} totalMoney`).toBeLessThan(l.totalMoney)
+        if (l.totalClicks) expect(sum.clicks, `${label} totalClicks`).toBeLessThan(l.totalClicks)
+        if (l.totalShows) expect(sum.shows, `${label} totalShows`).toBeLessThan(l.totalShows)
+      }
+    }
+  })
+
   test('every adBlock references an existing campaign', () => {
     const s = createSeedState(today)
     for (const b of s.adBlocks) expect(s.campaigns.some((c) => c.id === b.campaignId)).toBe(true)

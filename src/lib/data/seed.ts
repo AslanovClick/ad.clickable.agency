@@ -84,18 +84,18 @@ interface CampaignSpec {
 }
 
 const CAMPAIGN_SPECS: CampaignSpec[] = [
-  { title: 'Casino Welcome — DE', daysAgo: 120, status: 'ACTIVE', limits: limits({ dailyMoney: 400 }) },
-  { title: 'Sportsbook Euro — PL', daysAgo: 100, status: 'ACTIVE', limits: limits({ dailyMoney: 300, totalMoney: 12000 }) },
+  { title: 'Casino Welcome — DE', daysAgo: 120, status: 'ACTIVE', limits: limits({ dailyMoney: 500 }) },
+  { title: 'Sportsbook Euro — PL', daysAgo: 100, status: 'ACTIVE', limits: limits({ dailyMoney: 1200, totalMoney: 100000 }) },
   { title: 'Crypto Casino — LATAM', daysAgo: 85, status: 'ACTIVE', limits: limits() },
   {
     title: 'Poker Rakeback — UA',
     daysAgo: 70,
     status: 'PAUSE',
     pauseReason: 'DAILY_LIMIT',
-    limits: limits({ dailyMoney: 150 }),
+    limits: limits({ dailyMoney: 250 }),
   },
-  { title: 'Slots Reactivation — BR', daysAgo: 55, status: 'DISABLE', limits: limits({ totalMoney: 5000 }) },
-  { title: 'Betting Live — KZ', daysAgo: 40, status: 'ACTIVE', limits: limits({ dailyClicks: 5000 }) },
+  { title: 'Slots Reactivation — BR', daysAgo: 55, status: 'DISABLE', limits: limits({ totalMoney: 25000 }) },
+  { title: 'Betting Live — KZ', daysAgo: 40, status: 'ACTIVE', limits: limits({ dailyClicks: 15000 }) },
   { title: 'Brand Awareness — EU', daysAgo: 20, status: 'ACTIVE', limits: limits({ dailyShows: 400000 }) },
 ]
 
@@ -222,7 +222,7 @@ const BLOCK_SPECS: BlockSpec[] = [
   {
     format: 'clickunder', title: 'Sportsbook CPA — PL', campaignId: 2, status: 'ACTIVE',
     daysAgo: 90, workType: 'CPA', price: 9, geo: ['PL', 'CZ', 'SK', 'HU', 'RO'], adult: true,
-    hours: 'business', limits: limits({ dailyMoney: 200 }),
+    hours: 'business', limits: limits({ dailyMoney: 1000 }),
     promo: null,
   },
   // 6
@@ -292,7 +292,7 @@ const BLOCK_SPECS: BlockSpec[] = [
   {
     format: 'clickunder', title: 'Live Betting Pop — KZ', campaignId: 6, status: 'ACTIVE',
     daysAgo: 35, workType: 'CPC_1000', price: 25, geo: GEO.kz, adult: true, hours: 'business',
-    limits: limits({ dailyClicks: 3000 }),
+    limits: limits({ dailyClicks: 10000 }),
     promo: null,
   },
   // 17
