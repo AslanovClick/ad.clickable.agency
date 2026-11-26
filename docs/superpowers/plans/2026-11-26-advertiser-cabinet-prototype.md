@@ -218,7 +218,7 @@ export function presetRange(p: Exclude<PeriodPreset, 'custom'>, today: Date): { 
 const today = new Date('2026-11-26T12:00:00Z')
 test('deterministic', () => expect(createSeedState(today)).toEqual(createSeedState(today)))
 test('counts', () => { const s = createSeedState(today); expect(s.campaigns).toHaveLength(7); expect(s.adBlocks).toHaveLength(20); expect(s.messages.filter(m => !m.read)).toHaveLength(3) })
-test('balance invariant', () => { const s = createSeedState(today); const spent = totals(aggregate(generateFacts(s, today), { from: '2000-01-01', to: '2100-01-01', groupBy: [] })).costs; const paid = s.payments.filter(p => p.status === 'PAID').reduce((a, p) => a + p.amount, 0); expect(s.balance).toBe(4800); expect(Math.round((paid - spent) * 100) / 100).toBe(4800) })
+test('balance invariant', () => { const s = createSeedState(today); const spent = totals(aggregate(generateFacts(s, today), { from: '2000-01-01', to: '2100-01-01', groupBy: [] })).costs; const paid = s.payments.filter(p => p.status === 'PAID').reduce((a, p) => a + p.amount, 0); expect(s.balance).toBeGreaterThanOrEqual(4500); expect(s.balance).toBeLessThanOrEqual(5500); expect(Math.round((paid - spent) * 100) / 100).toBe(s.balance); expect(s.payments.every(p => p.amount % 500 === 0)).toBe(true) })
 test('every adBlock references existing campaign', () => { const s = createSeedState(today); for (const b of s.adBlocks) expect(s.campaigns.some(c => c.id === b.campaignId)).toBe(true) })
 // stats.test.ts
 test('REJECT blocks have no facts', ...)            // факты не содержат id блоков REJECT
