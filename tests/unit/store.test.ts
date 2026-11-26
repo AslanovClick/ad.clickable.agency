@@ -3,7 +3,7 @@ import type { Campaign } from '@/lib/data/types'
 
 type StoreModule = typeof import('@/lib/data/store')
 
-const KEY = 'clickable-demo:v1'
+const KEY = 'clickable-demo:v2'
 const limits = {
   dailyClicks: 0,
   totalClicks: 0,
@@ -70,6 +70,18 @@ describe('demo store', () => {
     expect(raw).toContain('Persisted campaign')
     const c = mod.useDemo.getState().campaigns.find((x) => x.id === id)
     expect(c?.status).toBe('ACTIVE')
+  })
+
+  test('data saved under the old v1 key is ignored', async () => {
+    expect(mod.STORAGE_KEY).toBe(KEY)
+    localStorage.setItem(
+      'clickable-demo:v1',
+      JSON.stringify({ state: { campaigns: [], adBlocks: [], messages: [], payments: [] }, version: 1 }),
+    )
+    vi.resetModules()
+    const m = await import('@/lib/data/store')
+    await m.rehydrateDemo()
+    expect(m.useDemo.getState().campaigns).toHaveLength(7)
   })
 
   test('persisted state is restored after a reload', async () => {

@@ -8,7 +8,7 @@ URLs as the real cabinet, in English and Ukrainian, and runs on test data.
   campaigns, ad blocks, statistics, messages and payments come from a fixed seed.
   No real network requests are made, and no real money can be paid.
 - **Everything happens in the browser.** Whatever a visitor creates or changes is
-  saved in their own browser's `localStorage` (key `clickable-demo:v1`). Other
+  saved in their own browser's `localStorage` (key `clickable-demo:v2`). Other
   visitors don't see it, and it never reaches a server.
 - **Languages:** `/en/...` (default) and `/uk/...`. The `EN / UK` switch in the top
   bar keeps the current page and query.
@@ -70,7 +70,7 @@ needed.
 
 - In the app: account menu (top right) → **Reset demo data** → **Reset data**.
 - Or clear the site data in the browser, or run
-  `localStorage.removeItem('clickable-demo:v1')` in the console and reload.
+  `localStorage.removeItem('clickable-demo:v2')` in the console and reload.
 
 ## Tests
 

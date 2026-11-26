@@ -10,7 +10,8 @@ import { generateFacts, type StatFact } from './stats'
 import { adBlockActions, applyAdBlockAction, campaignToggle, resolveReview, REVIEW_MS } from './status'
 import type { AdBlock, Campaign, DemoState, Payment, Profile } from './types'
 
-export const STORAGE_KEY = 'clickable-demo:v1'
+/** Bump the key (not `version`) when the stored shape changes: older data is then simply ignored. */
+export const STORAGE_KEY = 'clickable-demo:v2'
 
 /** Single clock entry point (mock with `vi.setSystemTime`). */
 export function getToday(): Date {
