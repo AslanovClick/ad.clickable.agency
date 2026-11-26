@@ -1,0 +1,289 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin: 0;
+}
+
+.browser {
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--color-line),
+    0 18px 40px -18px rgba(15, 23, 42, 0.35);
+}
+
+.tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 34px;
+  padding: 0 8px;
+  background: #e8ebf0;
+}
+
+.lights {
+  display: flex;
+  gap: 4px;
+  align-self: center;
+  margin-right: 4px;
+}
+
+.lights i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #cbd5e1;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 8px 8px 0 0;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: rgba(10, 10, 10, 0.62);
+}
+
+.tab[data-active] {
+  flex: 0 1 auto;
+  background: #fff;
+  color: var(--color-text);
+}
+
+.tab[data-ad] {
+  flex: 0 1 auto;
+  max-width: 132px;
+  background: color-mix(in srgb, var(--format-clickunder) 16%, #e8ebf0);
+  color: color-mix(in srgb, var(--format-clickunder) 80%, #000);
+  transform-origin: left bottom;
+  animation: adTab 5.2s var(--ease) infinite;
+}
+
+.tabText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fav {
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: #94a3b8;
+}
+
+.fav[data-ad] {
+  border-radius: 50%;
+  background: var(--format-clickunder);
+}
+
+.address {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  margin: 6px 8px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: rgba(10, 10, 10, 0.55);
+}
+
+.address svg {
+  width: 10px;
+  height: 10px;
+}
+
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px 14px 16px;
+}
+
+.title {
+  width: 70%;
+  height: 10px;
+  margin-bottom: 2px;
+  border-radius: 4px;
+  background: #334155;
+  opacity: 0.8;
+}
+
+.line {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  margin: 3px 0;
+}
+
+.image {
+  flex-shrink: 0;
+  width: 38%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #e0e7ff, #cbd5e1);
+}
+
+.col {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 2px;
+}
+
+.cursor {
+  position: absolute;
+  left: 62%;
+  top: 46%;
+  color: var(--color-text);
+  animation: cursor 5.2s var(--ease) infinite;
+}
+
+.cursor svg {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  fill: #fff;
+  stroke-width: 2;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+}
+
+.ripple {
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--format-clickunder) 45%, transparent);
+  opacity: 0;
+  animation: ripple 5.2s var(--ease) infinite;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.num {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-bg-alt);
+  color: var(--color-text);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.num[data-ad] {
+  background: var(--format-clickunder);
+  color: #fff;
+}
+
+.host {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+@keyframes cursor {
+  0% {
+    transform: translate(40px, 40px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  28% {
+    transform: none;
+  }
+  32% {
+    transform: scale(0.86);
+  }
+  36%,
+  86% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+@keyframes ripple {
+  0%,
+  30% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  34% {
+    opacity: 1;
+  }
+  52%,
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@keyframes adTab {
+  0%,
+  34% {
+    max-width: 0;
+    padding-inline: 0;
+    opacity: 0;
+  }
+  48%,
+  90% {
+    max-width: 132px;
+    padding-inline: 9px;
+    opacity: 1;
+  }
+  100% {
+    max-width: 132px;
+    padding-inline: 9px;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab[data-ad],
+  .cursor,
+  .ripple {
+    animation: none;
+  }
+}

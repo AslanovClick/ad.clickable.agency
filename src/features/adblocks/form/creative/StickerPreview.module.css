@@ -1,0 +1,261 @@
+/*
+ * Sizes are in container units: 1cqw is 3.2px on a 320px wide phone screen.
+ * The frame is the container, so a thumbnail and a full-size banner share one layout.
+ */
+.frame {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+}
+
+.sticker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  min-height: 17cqw;
+  padding: 3cqw 3.5cqw;
+  border-radius: 4.5cqw;
+  color: var(--st-fg);
+  box-shadow:
+    0 0.6cqw 1.6cqw rgba(0, 0, 0, 0.14),
+    0 3cqw 9cqw rgba(0, 0, 0, 0.22);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  text-align: left;
+  isolation: isolate;
+  overflow: visible;
+  transition:
+    background var(--dur-med) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+/* Bonus: dark card with a soft glow of the CTA colour behind the badge. */
+.sticker[data-template='bonus']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(60cqw 26cqw at 0% 0%, color-mix(in srgb, var(--st-cta-bg) 32%, transparent), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 60%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.sticker[data-template='clean'] {
+  box-shadow:
+    inset 0 0 0 1px rgba(10, 10, 10, 0.08),
+    0 0.6cqw 1.6cqw rgba(0, 0, 0, 0.06),
+    0 3cqw 9cqw rgba(0, 0, 0, 0.14);
+}
+
+.sticker[data-template='gradient']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(40cqw 20cqw at 85% 120%, rgba(255, 255, 255, 0.28), transparent 70%);
+  pointer-events: none;
+}
+
+.sticker[data-template='minimal'] {
+  gap: 2.5cqw;
+  min-height: 13cqw;
+  padding: 2.2cqw 2.4cqw 2.2cqw 4cqw;
+  border-radius: 3.2cqw;
+  box-shadow:
+    inset 0 0 0 1px rgba(10, 10, 10, 0.06),
+    0 2cqw 7cqw rgba(0, 0, 0, 0.14);
+}
+
+.media {
+  flex-shrink: 0;
+  width: 13cqw;
+  height: 13cqw;
+  border-radius: 3cqw;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.sticker[data-template='minimal'] .media {
+  width: 9cqw;
+  height: 9cqw;
+  border-radius: 2.2cqw;
+}
+
+.badge {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 13cqw;
+  height: 13cqw;
+  border-radius: 3.4cqw;
+}
+
+.badge svg {
+  width: 6.8cqw;
+  height: 6.8cqw;
+  stroke-width: 2.2;
+}
+
+.sticker[data-template='bonus'] .badge {
+  background: linear-gradient(140deg, #fde68a 0%, #f59e0b 55%, #d97706 100%);
+  color: #78350f;
+  box-shadow:
+    inset 0 -0.6cqw 0 rgba(0, 0, 0, 0.12),
+    0 1cqw 3cqw rgba(245, 158, 11, 0.35);
+  transform: rotate(-6deg);
+}
+
+.sticker[data-template='clean'] .badge {
+  background: #f1f5f9;
+  color: #0a0a0a;
+}
+
+.sticker[data-template='gradient'] .badge {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8cqw;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.headline {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 4.3cqw;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.sticker[data-template='minimal'] .headline {
+  display: block;
+  font-size: 3.9cqw;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 3.4cqw;
+  font-weight: 500;
+  line-height: 1.25;
+  opacity: 0.74;
+  overflow-wrap: anywhere;
+}
+
+.cta {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 36cqw;
+  height: 9.5cqw;
+  padding: 0 4.2cqw;
+  border-radius: 999px;
+  background: var(--st-cta-bg);
+  color: var(--st-cta-fg);
+  font-size: 3.6cqw;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.sticker[data-template='minimal'] .cta {
+  height: 8.4cqw;
+  padding: 0 3.6cqw;
+  font-size: 3.3cqw;
+}
+
+/* Bonus CTA: a slow shine. */
+.sticker[data-template='bonus'] .cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.38) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: shine 3.6s var(--ease) 1.2s infinite;
+}
+
+.close {
+  position: absolute;
+  top: -2.2cqw;
+  right: -1.6cqw;
+  display: grid;
+  place-items: center;
+  width: 6cqw;
+  height: 6cqw;
+  min-width: 16px;
+  min-height: 16px;
+  padding: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.78);
+  color: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.close svg {
+  width: 62%;
+  height: 62%;
+  stroke-width: 2.6;
+}
+
+button.close {
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+button.close:hover {
+  transform: scale(1.12);
+}
+
+button.close:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-120%);
+  }
+  45%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker,
+  .cta,
+  button.close {
+    transition: none;
+  }
+
+  .sticker[data-template='bonus'] .cta::after {
+    animation: none;
+    display: none;
+  }
+}

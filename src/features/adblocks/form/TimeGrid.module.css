@@ -1,0 +1,291 @@
+.root {
+  --tg-on: var(--format-color, var(--color-text));
+  --tg-off: #eef0f4;
+  --tg-head: 44px;
+  --tg-cell: 20px;
+  --tg-gap: 3px;
+  --tg-row: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  min-width: 0;
+}
+
+/* Presets + total */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.preset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 32px;
+  padding: 0 0.875rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.preset:hover:not(:disabled) {
+  border-color: rgba(10, 10, 10, 0.28);
+}
+
+.preset[aria-pressed='true'] {
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: #fff;
+}
+
+.preset:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.preset:disabled {
+  color: var(--color-text-faint);
+  cursor: not-allowed;
+}
+
+.presetHint {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}
+
+.total {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.totalZero {
+  color: var(--color-accent);
+}
+
+/* Grid */
+.scroller {
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: var(--tg-head) repeat(24, minmax(var(--tg-cell), 1fr));
+  grid-auto-rows: var(--tg-row);
+  gap: var(--tg-gap);
+  min-width: calc(var(--tg-head) + 24 * var(--tg-cell) + 24 * var(--tg-gap));
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.row {
+  display: contents;
+}
+
+.corner {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--color-bg);
+}
+
+.colHead,
+.rowHead {
+  display: flex;
+  min-width: 0;
+}
+
+.colHead button,
+.rowHead button {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--color-text-faint);
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.colHead button {
+  font-size: 0.6875rem;
+  letter-spacing: -0.02em;
+}
+
+.major button {
+  color: var(--color-text-muted);
+}
+
+.rowHead {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--color-bg);
+}
+
+.rowHead button {
+  padding: 0 0.5rem 0 0.125rem;
+  font-size: 0.8125rem;
+  text-align: left;
+  color: var(--color-text-muted);
+}
+
+.colHead button:hover:not(:disabled),
+.rowHead button:hover:not(:disabled),
+.headHot button {
+  background: var(--color-bg-alt);
+  color: var(--color-text);
+}
+
+.colHead button:focus-visible,
+.rowHead button:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: -2px;
+}
+
+.colHead button:disabled,
+.rowHead button:disabled {
+  cursor: default;
+}
+
+.cell {
+  border-radius: 5px;
+  background: var(--tg-off);
+  cursor: pointer;
+  touch-action: none;
+  transition:
+    background-color 120ms var(--ease),
+    box-shadow 120ms var(--ease);
+}
+
+.cell[data-on] {
+  background: var(--tg-on);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.cross:not([data-on]) {
+  background: #e3e6ec;
+}
+
+.cross[data-on] {
+  background: color-mix(in srgb, var(--tg-on) 86%, #000);
+}
+
+.cell:hover {
+  box-shadow: inset 0 0 0 2px rgba(10, 10, 10, 0.32);
+}
+
+.cell[data-on]:hover {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55);
+}
+
+.cell:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 1px;
+  position: relative;
+  z-index: 2;
+}
+
+.painting .cell {
+  cursor: crosshair;
+}
+
+.disabled .cell {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.disabled .cell:hover {
+  box-shadow: none;
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--tg-off);
+}
+
+.swatch[data-on] {
+  background: var(--tg-on);
+}
+
+.hint {
+  color: var(--color-text-faint);
+}
+
+/* Touch screens: bigger rows. */
+@media (pointer: coarse) {
+  .root {
+    --tg-row: 32px;
+  }
+}
+
+/* Desktop with a mouse: the whole week fits the card without scrolling
+   (cells stay ≥20px on touch screens and below 1024px, where the grid scrolls). */
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .root {
+    --tg-head: 38px;
+    --tg-cell: 16px;
+    --tg-gap: 2px;
+    --tg-row: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell,
+  .preset,
+  .colHead button,
+  .rowHead button {
+    transition: none;
+  }
+}

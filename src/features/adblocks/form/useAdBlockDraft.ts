@@ -154,6 +154,15 @@ export function validateDraft(format: FormatKey, d: AdBlockDraft, campaigns: Cam
   if (!meta.workTypes.includes(d.workType)) errors.workType = 'required'
   const price = validatePrice(d.priceRaw)
   if (price) errors.price = price
+  // Creative: mobile needs a format and a sticker; brand logo a promo; video an uploaded file.
+  if (format === 'mobile-banner') {
+    if (!d.mobileFormat) errors.mobileFormat = 'required'
+    if (d.promo?.kind !== 'mobile') errors.promo = 'required'
+  } else if (format === 'brand-logo') {
+    if (d.promo?.kind !== 'brand-logo') errors.promo = 'required'
+  } else if (format === 'video') {
+    if (d.promo?.kind !== 'video' || !d.promo.fileName) errors.promo = 'required'
+  }
   if (d.targeting.devices.length === 0) errors.devices = 'required'
   const limits = validateLimits(d.limitsRaw, meta.limitTabs)
   for (const [k, e] of Object.entries(limits)) errors[`limits.${k}`] = e
